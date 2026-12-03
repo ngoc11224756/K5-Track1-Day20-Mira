@@ -197,7 +197,8 @@ Lọc làm các tỷ lệ đổi rất ít, vì `dev` chỉ có 3 người. Như
 - **Sổ hiểu bài (theo từng ngày 17/11–30/11):** Phễu chuyển đổi từ 17/11 là **115 người mở tab (36,3%) → 27 người viết ý (8,5%) → 17 người viết lại sau nhận xét của Snoop (63% số người viết)**. Đỉnh dùng rơi vào ngày 27/11 (45 người mở, 9 người viết, 9 người được nhận xét).
 
 ### C. Phân nhóm người dùng (điền ở Chặng 4)
-*(Sẽ cập nhật sau khi hoàn tất Chặng 4.)*
+- Chia 596 người hoạt động (06/10–30/11) theo độ đều đặn & mức chủ động (không dùng video để chia): **Ghé qua 310 (52,0%)** · **Học đều 234 (39,3%)** · **Học chủ động / pro user 52 (8,7%)**.
+- 8,7% nhóm chủ động tạo ra **61,2%** tin tự viết, **92,3%** lượt trả lời bạn học AI và **67,0%** số ý Sổ hiểu bài; tỷ lệ xem hết ≥ 1 video đạt **86,5%** (so với Học đều 54,3%, Ghé qua 11,9%). Chi tiết và chân dung 4 pro user xem tại [`4-segments.md`](./4-segments.md).
 
 ### Ba insight
 

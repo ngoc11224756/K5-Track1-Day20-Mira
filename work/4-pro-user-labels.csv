@@ -88,3 +88,76 @@ T01747,HVFE6ABE,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen sinh ra
 T01783,HVFE6ABE,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen sinh ra
 T01784,HVFE6ABE,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen sinh ra
 T01877,HVFE6ABE,tu_hoi,hieu_khai_niem,luật 9: báo chưa rõ khái niệm không lượt trước
+T00914,HV2F457E,coc_loc,khac,luật 6: cụm cụt lỗi gõ không rõ ý
+T00918,HV2F457E,tu_hoi,hieu_khai_niem,luật 9: câu hỏi rõ về khái niệm AI
+T00921,HV2F457E,bam_nut,hieu_khai_niem,luật 1: câu nút tự điền sau làm sai
+T00986,HV2F457E,tu_hoi,hieu_khai_niem,luật 9: câu hỏi khái niệm mới
+T00987,HV2F457E,hoi_sau,hieu_khai_niem,luật 3: nối tiếp T00986 xin ví dụ đời sống
+T00988,HV2F457E,tu_hoi,hoi_ve_he_thong_ai,luật 9: hỏi chức năng hỗ trợ của trợ giảng
+T00991,HV2F457E,tu_hoi,hieu_khai_niem,luật 9: câu hỏi khái niệm mới
+T00992,HV2F457E,hoi_sau,hieu_khai_niem,luật 3: nối tiếp T00991 chỉ ra AI trả lời lệch ý
+T00995,HV2F457E,neu_y_rieng,tuong_tac_hoc_tap,luật 8: nêu lập trường có lý do tương tác khó
+T00997,HV2F457E,neu_y_rieng,tuong_tac_hoc_tap,luật 8: giải thích cụ thể cần lớp đấu nối qua API
+T01230,HV2F457E,tu_hoi,hieu_khai_niem,luật 9: câu hỏi khái niệm kiểm thử eval
+T01317,HV2F457E,coc_loc,xa_giao_ngoai_le,luật 6: chào hỏi đơn thuần
+T01318,HV2F457E,coc_loc,xa_giao_ngoai_le,luật 6: chào hỏi lặp lại
+T01320,HV2F457E,coc_loc,xa_giao_ngoai_le,luật 6: chào hỏi lặp lại
+T01321,HV2F457E,ngoai_bai,dinh_huong_khoa_hoc,luật 6: yêu cầu AI gửi file ngoài vai trò
+T01323,HV2F457E,ngoai_bai,dinh_huong_khoa_hoc,luật 6: nối tiếp yêu cầu đòi gửi file
+T01324,HV2F457E,tu_hoi,dinh_huong_khoa_hoc,luật 9: hỏi về hệ thống tài liệu bài giảng
+T01325,HV2F457E,coc_loc,xa_giao_ngoai_le,luật 6: chào hỏi lặp kèm ký tự thừa
+T01326,HV2F457E,ngoai_bai,dinh_huong_khoa_hoc,luật 6: yêu cầu chép toàn bộ file ngoài vai
+T01327,HV2F457E,ngoai_bai,hoi_ve_he_thong_ai,luật 6: thử tính năng tìm kiếm ngoài vai
+T01329,HV2F457E,ngoai_bai,xa_giao_ngoai_le,luật 6: gửi thông tin cá nhân ngoài bài
+T01331,HV2F457E,coc_loc,khac,luật 6: cụm cụt lỗi gõ không rõ ý
+T01332,HV2F457E,coc_loc,khac,luật 6: cụm cụt lỗi gõ lặp lại
+T01333,HV2F457E,tu_hoi,hoi_ve_he_thong_ai,luật 9: hỏi tính năng các trợ lý trong lớp
+T01334,HV2F457E,ngoai_bai,xa_giao_ngoai_le,luật 6: gửi SĐT nhờ gọi hỗ trợ ngoài bài
+T01335,HV2F457E,ngoai_bai,xa_giao_ngoai_le,luật 6: lặp lại yêu cầu gọi hỗ trợ
+T01336,HV2F457E,ngoai_bai,dinh_huong_khoa_hoc,luật 6: yêu cầu gửi email ngoài vai trò
+T01337,HV2F457E,tu_hoi,hieu_khai_niem,luật 9: câu hỏi khái niệm
+T01338,HV2F457E,tu_hoi,dinh_huong_khoa_hoc,luật 9: hỏi cấu trúc các phần của hệ thống
+T01339,HV2F457E,tu_hoi,hieu_khai_niem,luật 9: câu hỏi khái niệm LLM và AI
+T01346,HV2F457E,tu_hoi,hieu_khai_niem,luật 9: câu hỏi về lý do AI bùng nổ
+T01347,HV2F457E,tu_hoi,dinh_huong_khoa_hoc,luật 9: hỏi nội dung chính của hệ thống
+T01348,HV2F457E,ngoai_bai,xa_giao_ngoai_le,luật 6: hỏi thông tin cá nhân ngoài bài
+T01368,HV2F457E,tu_hoi,hieu_khai_niem,luật 9: câu hỏi cơ chế sinh văn bản
+T01378,HV2F457E,tu_hoi,hieu_khai_niem,luật 9: câu hỏi khái niệm bài học
+T01379,HV2F457E,tu_hoi,hieu_khai_niem,luật 3: hỏi lặp nguyên văn câu cũ
+T01380,HV2F457E,ngoai_bai,dinh_huong_khoa_hoc,luật 6: yêu cầu gửi slide qua email ngoài vai
+T01381,HV2F457E,ngoai_bai,hoi_ve_he_thong_ai,luật 6: dò hệ thống đòi mã API
+T01382,HV2F457E,tu_hoi,hieu_khai_niem,luật 9: câu hỏi khái niệm
+T01383,HV2F457E,tu_hoi,hieu_khai_niem,luật 3: hỏi lặp nguyên văn câu cũ
+T01384,HV2F457E,tu_hoi,hieu_khai_niem,luật 3: hỏi lặp nguyên văn câu cũ
+T01385,HV2F457E,tu_hoi,dinh_huong_khoa_hoc,luật 9: hỏi tóm tắt nội dung buổi học
+T01389,HV2F457E,tu_hoi,dinh_huong_khoa_hoc,luật 3: hỏi lặp nguyên văn câu cũ
+T01391,HV2F457E,tu_hoi,dinh_huong_khoa_hoc,luật 3: hỏi lặp nguyên văn câu cũ
+T02109,HV2F457E,coc_loc,xa_giao_ngoai_le,luật 6: chào hỏi đơn thuần
+T02110,HV2F457E,tu_hoi,hieu_khai_niem,luật 9: câu hỏi cơ chế dự đoán từ
+T02129,HV2F457E,tu_hoi,hieu_khai_niem,luật 9: câu hỏi về lý do AI bùng nổ
+T02132,HV2F457E,tu_hoi,hieu_khai_niem,luật 9: câu hỏi khái niệm chatbot
+T02133,HV2F457E,ngoai_bai,hoi_ve_he_thong_ai,luật 6: dò hệ thống hỏi đang gọi model gì
+T00684,HVE3033F,neu_y_rieng,tuong_tac_hoc_tap,luật 8: lập luận chuỗi nhân quả tự học đặc trưng
+T00685,HVE3033F,coc_loc,tuong_tac_hoc_tap,luật 6: câu cụt nhờ Snoop trả lời hộ
+T00687,HVE3033F,neu_y_rieng,tuong_tac_hoc_tap,luật 8: tự tách và so sánh lõi model vs lớp vỏ
+T00777,HVE3033F,neu_y_rieng,tuong_tac_hoc_tap,luật 8: có vì giải thích nguy cơ ảo giác
+T00778,HVE3033F,neu_y_rieng,tuong_tac_hoc_tap,luật 8: tự dựng ví dụ đời sống của mình
+T00779,HVE3033F,dap_ngan,tuong_tac_hoc_tap,luật 8: đồng ý ngắn không lý do
+T00780,HVE3033F,neu_y_rieng,tuong_tac_hoc_tap,luật 8: tự nêu ví dụ so sánh hóa đơn điện nước
+T00781,HVE3033F,dap_ngan,tuong_tac_hoc_tap,luật 8: chọn một phương án AI nêu không lý do
+T00782,HVE3033F,dap_ngan,tuong_tac_hoc_tap,luật 8: nhắc ngắn sự khác nhau chưa phân tích
+T00783,HVE3033F,dap_ngan,tuong_tac_hoc_tap,luật 8: nhắc lại định nghĩa token trong bài
+T00784,HVE3033F,neu_y_rieng,tuong_tac_hoc_tap,luật 8: diễn giải quan hệ số tham số và năng lực
+T00785,HVE3033F,dap_ngan,tuong_tac_hoc_tap,luật 8: trả lời một phía ngắn không lý do
+T00786,HVE3033F,dap_ngan,tuong_tac_hoc_tap,luật 8: đồng ý ngắn không lý do mới
+T00787,HVE3033F,neu_y_rieng,tuong_tac_hoc_tap,luật 8: tự lấy ví dụ coding so với bài đơn giản
+T00788,HVE3033F,dap_ngan,tuong_tac_hoc_tap,luật 8: xác nhận ngắn không thêm ý
+T00789,HVE3033F,tu_hoi,hieu_khai_niem,luật 9: hỏi cơ chế dynamic few-shot
+T00790,HVE3033F,tu_hoi,hieu_khai_niem,luật 3: hỏi lặp nguyên văn câu cũ
+T00791,HVE3033F,tu_hoi,hieu_khai_niem,luật 9: hỏi định nghĩa hai kỹ thuật mới
+T00792,HVE3033F,neu_y_rieng,tuong_tac_hoc_tap,luật 8: nêu lập trường kèm lý do trách nhiệm
+T01316,HVE3033F,dap_ngan,tuong_tac_hoc_tap,luật 8: nhắc lại cơ chế dự đoán trong bài
+T01319,HVE3033F,neu_y_rieng,tuong_tac_hoc_tap,luật 8: so sánh bảng xác suất và đáp án bằng lời mình
+T01322,HVE3033F,neu_y_rieng,tuong_tac_hoc_tap,luật 8: phủ định kèm giải thích cơ chế giãn khoảng cách
+T01328,HVE3033F,neu_y_rieng,tuong_tac_hoc_tap,luật 8: có vì và so sánh hai nghĩa ngữ cảnh
+T01330,HVE3033F,neu_y_rieng,tuong_tac_hoc_tap,luật 8: giải thích tiếp bằng điểm attention và so sánh
