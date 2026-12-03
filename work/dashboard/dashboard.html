@@ -143,6 +143,25 @@
     font-size: 13px;
   }
   .part-c strong { color: #334155; }
+  .seg-grid { display: grid; grid-template-columns: 300px 1fr; gap: 14px; }
+  .seg-cards { display: flex; flex-direction: column; gap: 10px; }
+  .seg { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; border-left: 5px solid #94a3b8; }
+  .seg.g2 { border-left-color: var(--primary); }
+  .seg.g3 { border-left-color: var(--purple); }
+  .seg-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .seg-name { font-weight: 800; font-size: 14px; }
+  .seg-n { font-size: 22px; font-weight: 800; }
+  .seg-n small { font-size: 12px; color: var(--muted); font-weight: 600; margin-left: 3px; }
+  .seg-def { font-size: 11.5px; color: #475569; margin-top: 2px; }
+  .seg-table { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .seg-table table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .seg-table th, .seg-table td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+  .seg-table th:first-child, .seg-table td:first-child { text-align: left; }
+  .seg-table th { font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: .03em; }
+  .seg-table tr.feat td { background: #f8fafc; font-weight: 700; color: #1e293b; text-align: left; }
+  .bar { display: inline-block; height: 8px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+  .c-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+  .c-notes .chart-note { margin-top: 0; }
 
   footer {
     margin-top: 16px;
@@ -438,15 +457,33 @@
   <!-- PART C -->
   <div class="section-title">
     <h2>C. Phân nhóm người dùng</h2>
-    <span>Đội tăng trưởng · Cập nhật sau Chặng 4</span>
+    <span>Chia theo độ đều đặn và mức chủ động · <code>scripts/chang4_phan_nhom.py</code></span>
   </div>
-  <div class="part-c">
-    <div><strong>Sẽ bổ sung ở Chặng 4:</strong> So sánh 3 nhóm hành vi (Ghé qua · Học đều · Học chủ động / Pro user) trên cả 3 tính năng (Video, Trợ giảng AI, Sổ hiểu bài) và kết luận độ sâu từ 4 pro user.</div>
-    <span class="meta-pill">Pending · Chặng 4</span>
+  <div class="seg-grid">
+    <div class="seg-cards">
+      <div class="seg g1"><div class="seg-top"><span class="seg-name">Ghé qua</span><span class="seg-n">310<small>52,0%</small></span></div>
+        <div class="seg-def">≤ 2 ngày có hoạt động (02/04/05/08) trong 06/10–30/11.</div></div>
+      <div class="seg g2"><div class="seg-top"><span class="seg-name">Học đều</span><span class="seg-n">234<small>39,3%</small></span></div>
+        <div class="seg-def">≥ 3 ngày có hoạt động, chưa đạt điều kiện chủ động.</div></div>
+      <div class="seg g3"><div class="seg-top"><span class="seg-name">Học chủ động (pro user)</span><span class="seg-n">52<small>8,7%</small></span></div>
+        <div class="seg-def">≥ 3 ngày có hoạt động <b>và</b> một trong: ≥ 5 tin tự viết rải trên ≥ 2 ngày · ≥ 2 lần trả lời bạn học AI · ≥ 3 ý trong Sổ.</div></div>
+      <div class="seg-def" style="padding:0 4px">Mẫu số: 596 người hoạt động (đã bỏ <code>dev</code>, <code>labcoach-k3</code>). Không dùng video để chia nhóm, nên hàng Video là phép so sánh độc lập.</div>
+    </div>
+    <div class="seg-table">
+      <table>
+        <tr><th>Ba tính năng · % người trong nhóm</th><th>Ghé qua</th><th>Học đều</th><th>Học chủ động</th></tr>
+        <tr class="feat"><td colspan="4">Video</td></tr><tr><td>Có ≥ 1 video xem hết (phủ ≥ 80%)</td><td><span class="bar" style="width:8px;background:#94a3b8"></span>11,9%</td><td><span class="bar" style="width:38px;background:#1d4ed8"></span>54,3%</td><td><span class="bar" style="width:60px;background:#6d28d9"></span>86,5%</td></tr><tr><td>Xem hết / video đã mở (gộp)</td><td><span class="bar" style="width:10px;background:#94a3b8"></span>10,4%</td><td><span class="bar" style="width:48px;background:#1d4ed8"></span>48,8%</td><td><span class="bar" style="width:60px;background:#6d28d9"></span>61,6%</td></tr><tr><td>Số video xem hết (trung vị / người)</td><td><span class="bar" style="width:0px;background:#94a3b8"></span>0</td><td><span class="bar" style="width:10px;background:#1d4ed8"></span>1</td><td><span class="bar" style="width:60px;background:#6d28d9"></span>6</td></tr><tr class="feat"><td colspan="4">Trợ giảng AI</td></tr><tr><td>Có ≥ 1 tin tự viết</td><td><span class="bar" style="width:11px;background:#94a3b8"></span>18,4%</td><td><span class="bar" style="width:18px;background:#1d4ed8"></span>29,9%</td><td><span class="bar" style="width:60px;background:#6d28d9"></span>98,1%</td></tr><tr><td>Tin tự viết / người (trung bình)</td><td><span class="bar" style="width:3px;background:#94a3b8"></span>0,7</td><td><span class="bar" style="width:4px;background:#1d4ed8"></span>0,9</td><td><span class="bar" style="width:60px;background:#6d28d9"></span>13,3</td></tr><tr><td>Có ≥ 1 lần trả lời bạn học AI</td><td><span class="bar" style="width:1px;background:#94a3b8"></span>1,0%</td><td><span class="bar" style="width:5px;background:#1d4ed8"></span>4,3%</td><td><span class="bar" style="width:60px;background:#6d28d9"></span>53,8%</td></tr><tr><td>Có ≥ 1 lần bấm nút có sẵn</td><td><span class="bar" style="width:6px;background:#94a3b8"></span>5,8%</td><td><span class="bar" style="width:23px;background:#1d4ed8"></span>21,8%</td><td><span class="bar" style="width:60px;background:#6d28d9"></span>57,7%</td></tr><tr class="feat"><td colspan="4">Sổ hiểu bài · chỉ người hoạt động từ 17/11 (85 · 186 · 46 người)</td></tr><tr><td>Mở tab Sổ</td><td><span class="bar" style="width:45px;background:#94a3b8"></span>37,6%</td><td><span class="bar" style="width:39px;background:#1d4ed8"></span>32,3%</td><td><span class="bar" style="width:60px;background:#6d28d9"></span>50,0%</td></tr><tr><td>Viết ≥ 1 ý</td><td><span class="bar" style="width:26px;background:#94a3b8"></span>9,4%</td><td><span class="bar" style="width:13px;background:#1d4ed8"></span>4,8%</td><td><span class="bar" style="width:60px;background:#6d28d9"></span>21,7%</td></tr><tr><td>Nhận xét của Snoop ≥ 1 lần</td><td><span class="bar" style="width:23px;background:#94a3b8"></span>8,2%</td><td><span class="bar" style="width:12px;background:#1d4ed8"></span>4,3%</td><td><span class="bar" style="width:60px;background:#6d28d9"></span>21,7%</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="c-notes">
+    <div class="chart-note"><strong>8,7% người tạo phần lớn tương tác:</strong> nhóm chủ động gửi 61% tin tự viết, 92% lượt trả lời bạn học AI, 67% số ý trong Sổ, nhưng chỉ 30% số video xem hết.</div>
+    <div class="chart-note"><strong>Không phải chỉ vì vào nhiều ngày hơn:</strong> so cùng mức đều đặn 3–5 ngày, có ≥ 1 video xem hết là 79% ở nhóm chủ động so với 41% ở Học đều (6–9 ngày: 86% so với 72%). Chỉ là tương quan, chưa phải nhân quả. 50/52 người cùng lớp AI20K L3-4; xét riêng lớp này vẫn giữ khoảng cách (88% · 56% · 12%).</div>
+    <div class="chart-note" id="c-depth"><strong>Chủ động nhưng có sâu không?</strong> (đọc 2/4 pro user, gắn nhãn A bằng prompt v2) <span id="c-depth-txt">Có, nhưng chủ yếu khi được AI hỏi lại. Người A: 18/38 tin nêu ý riêng, 16 tin trong số đó là trả lời bạn học AI. Người B: 29/51 tin là bấm nút; bù lại viết 19 ý trong Sổ và nhờ Snoop nhận xét 29 lần. Trên mẫu 300 tin, nêu ý riêng chỉ chiếm 5,7%. Bạn học AI gửi 16.376 lời, người học chỉ trả lời 168 lần (1,0%).</span></div>
   </div>
 
   <footer>
-    <span>Nguồn: Số liệu tổng hợp từ <code>scripts/chang2_nga_re.py</code> (không chứa data gốc hay chữ của người học).</span>
+    <span>Nguồn: Số liệu tổng hợp từ <code>scripts/chang2_nga_re.py</code> và <code>scripts/chang4_phan_nhom.py</code> (không chứa data gốc hay chữ của người học).</span>
     <span>Nhóm Mira · Phạm Thị Hồng Ngọc &amp; Hoàng Minh Diệp · Lab Ngày 20</span>
   </footer>
 </div>
