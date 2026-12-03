@@ -4,51 +4,112 @@
 
 | # | Metric | Định nghĩa | Tính từ file và cột nào | Output hay outcome | Vì sao chọn |
 |---|---|---|---|---|---|
-| 1 | | | | | |
+| 1 | **Tỷ lệ Activation (7 ngày đầu)** | % người học thật hoàn thành thực chất ≥ 1 video (phủ ≥ 80% thời lượng sau khi gộp đoạn trùng) trong vòng 7 ngày kể từ ngày đầu tiên có hoạt động trên app | `01_learners.csv` (`ma_hv`, `nhom_lop`); `02_app_sessions.csv` (`thoi_diem_vn`); `03_videos.csv` (`video`, `do_dai_giay`); `04_video_events.csv` (`ma_hv`, `video`, `cac_doan_da_xem`, `thoi_diem_vn`) | Outcome (proxy giá trị lần đầu) | Nối thẳng với core action của Preclass; dùng ngày hoạt động đầu tiên làm mốc thay vì `ngay_tao_tai_khoan` (vì tạo hàng loạt). Là **chỉ báo sớm** cho retention. |
+| 2 | **Tỷ lệ hoàn thành video thực chất (Video Completion Rate)** | % cặp `ma_hv × video` đã mở có tổng độ dài các đoạn đã xem (sau khi gộp đoạn trùng) ≥ 80% `do_dai_giay` | `03_videos.csv` (`video`, `do_dai_giay`); `04_video_events.csv` (`ma_hv`, `video`, `su_kien`, `cac_doan_da_xem`) | Outcome (tính năng Video) | Đo đúng core action của tính năng **Xem video**; tránh bẫy đếm `video_opened` (output) hoặc `video_ended` bị nhiễu do tua. |
+| 3 | **Tỷ lệ người học chủ động tương tác AI (Active AI Tutor Rate)** | % người học thật hoạt động có gửi ≥ 1 tin nhắn **tự viết** cho Snoop hoặc trả lời bạn học AI (loại trừ tin tự điền do bấm nút trên slide / nút `"Vì sao mình chọn sai câu này?"`) | `01_learners.csv` (`ma_hv`, `nhom_lop`); `05_tutor_chat.csv` (`ma_hv`, `kenh`, `kieu`, `cau_hoc_vien_viet`, `thoi_diem_vn`) | Output có lọc (nối sang Outcome ở Chặng 3 bằng nhãn `hoi_sau` / `neu_y_rieng`) | Đo mức độ sử dụng thực chất của tính năng **Trợ giảng AI**, tách khỏi thao tác bấm nút bị động. |
+| 4 | **Tỷ lệ dùng sâu Sổ hiểu bài (Notebook Meaningful Use Rate)** | % người học thật hoạt động **từ ngày 17/11/2026 trở đi** có viết ít nhất 1 ý chính và hoàn tất ≥ 1 lần nhờ Snoop nhận xét | `01_learners.csv` (`ma_hv`, `nhom_lop`); `02_app_sessions.csv` / `04_video_events.csv` (lọc mẫu số từ 17/11); `07_notebook_entries.csv` (`ma_hv`, `y_chinh`, `so_lan_nho_nhan_xet`); `08_notebook_events.csv` (`ma_hv`, `su_kien = so_hieu_bai_reviewed`, `thoi_diem_vn`) | Outcome (tính năng Sổ hiểu bài) | Đo đúng core action của **Sổ hiểu bài** (viết + nhận xét chứ không chỉ mở tab) với mẫu số công bằng từ ngày tính năng ra mắt. |
+| 5 | **Độ rộng & tần suất học theo tuần (Weekly Learning Engagement)** | Trung vị số ngày có hoạt động học thực chất/tuần và % người học hoạt động dùng ≥ 2 tính năng trong cùng tuần (Video + AI hoặc Video + Sổ hiểu bài) | `04_video_events.csv` (`ma_hv`, `thoi_diem_vn`, `cac_doan_da_xem`); `05_tutor_chat.csv` (`ma_hv`, `thoi_diem_vn`); `07_notebook_entries.csv` / `08_notebook_events.csv` (`ma_hv`, `thoi_diem_vn`) | Engagement (tần suất + độ rộng) | Cho biết người học dùng Preclass đều và kết hợp nhiều tính năng hay chỉ xem video đơn lẻ. |
+| 6 | **Tỷ lệ quay lại theo tuần học (Weekly Retention – W1, W2)** | % người học thật đã hoạt động ở tuần bắt đầu (W0) có quay lại thực hiện ≥ 1 hành vi học thực chất ở tuần kế tiếp (W1, W2) | `01_learners.csv` (`ma_hv`, `nhom_lop`); `04_video_events.csv`, `05_tutor_chat.csv`, `08_notebook_events.csv` (`ma_hv`, `thoi_diem_vn`) | Outcome (giữ chân theo nhịp tự nhiên) | Khớp với nhịp tự nhiên theo tuần/buổi học ở Chặng 1; đo giá trị bền vững sau lần học đầu. |
+| 7 | **Số người học chuẩn bị bài thực chất mỗi tuần (North Star)** | Số lượng (và % trên người hoạt động trong tuần) người học thật xem phủ ≥ 80% ít nhất 1 video **và** có ≥ 1 tương tác học chủ động (gửi tin tự viết cho AI hoặc viết ý trong Sổ hiểu bài) trong tuần | `01_learners.csv` (`ma_hv`, `nhom_lop`); `03_videos.csv` (`video`, `do_dai_giay`); `04_video_events.csv` (`ma_hv`, `video`, `cac_doan_da_xem`, `thoi_diem_vn`); `05_tutor_chat.csv` (`ma_hv`, `cau_hoc_vien_viet`, `thoi_diem_vn`); `07_notebook_entries.csv` (`ma_hv`, `so_lan_nho_nhan_xet`) | **North Star (Outcome)** | Gắn trực tiếp với câu hỏi của sếp: người học có thật sự chuẩn bị bài và dùng AI/Sổ để hiểu sâu hơn không. |
+| 8 | **Chỉ số canh chừng: Tỷ lệ tua qua câu hỏi & Độ trễ / hỏi lặp AI** | (a) % lượt `video_seeked` có `tua_qua_cau_hoi = 1` (học đối phó/tua bỏ kiểm tra); (b) Độ trễ AI p95 (`do_tre_ms`) và tỷ lệ tin có `lan_hoi_thu_ve_cung_cau >= 2` (AI trả lời chậm hoặc chưa gỡ được vướng) | `04_video_events.csv` (`su_kien = video_seeked`, `tua_qua_cau_hoi`); `05_tutor_chat.csv` (`do_tre_ms`, `lan_hoi_thu_ve_cung_cau`) | **Chỉ số canh chừng (Guardrail)** | Chặn rủi ro tối ưu "số lượng" (ép xem nhanh, ép nhắn nhiều) làm giảm chất lượng học thật hoặc trải nghiệm AI. |
 
-**Activation:** sự kiện bắt đầu · sự kiện activation · khung thời gian
+**Activation:**
+- **Sự kiện bắt đầu:** Ngày đầu tiên người học thật (đã lọc test/UAT/nội bộ) phát sinh hoạt động thực trên app (có bản ghi đầu tiên ở `02_app_sessions.csv`, `04_video_events.csv`, `05_tutor_chat.csv` hoặc `08_notebook_events.csv`, không dùng `ngay_tao_tai_khoan` vì nhập danh sách hàng loạt).
+- **Sự kiện activation:** Hoàn thành thực chất ít nhất 1 video bài giảng (tổng thời lượng phủ từ `cac_doan_da_xem` sau khi gộp đoạn trùng ≥ 80% `do_dai_giay`).
+- **Khung thời gian:** Trong vòng **7 ngày** kể từ sự kiện bắt đầu (đủ 1 chu kỳ tuần học).
 
 **Retention (6 thành phần):**
-1. Ai:
-2. Mốc bắt đầu:
-3. Hành vi tính là quay lại:
-4. Nhịp:
-5. Kỳ đo:
-6. Mẫu số:
+1. **Ai:** Người học thật (đã lọc tài khoản test, UAT, nội bộ theo luật ở N1) có ít nhất 1 hoạt động thực trong giai đoạn các file cùng ghi nhận (từ 06/10/2026 trở đi để đồng bộ dữ liệu video và chat).
+2. **Mốc bắt đầu:** Tuần lịch (W0) đầu tiên người học có hoạt động thực (hoặc tuần đạt Activation, sẽ đối chiếu cùng Diệp khi tính).
+3. **Hành vi tính là quay lại:** Thực hiện ít nhất 1 hành vi học thực chất trong tuần mục tiêu: xem phủ ≥ 80% ít nhất 1 video, **hoặc** gửi ≥ 1 tin tự viết cho AI, **hoặc** viết ≥ 1 ý trong Sổ hiểu bài (không tính chỉ `logged_in` hay `view_opened`).
+4. **Nhịp:** Theo **tuần học** (7 ngày / tuần lịch), khớp kết luận nhịp ở Chặng 1.
+5. **Kỳ đo:** **Tuần 1 (W1)** và **Tuần 2 (W2)** sau tuần bắt đầu (chỉ tính các cohort có đủ thời gian quan sát trước ngày xuất data 30/11/2026).
+6. **Mẫu số:** Tổng số người học thật trong cùng cohort đạt mốc bắt đầu và đủ điều kiện quan sát ở kỳ đo tương ứng.
 
-**North Star:**  · **Chỉ báo sớm:**  · **Chỉ số canh chừng:**
+**North Star:** Số người học chuẩn bị bài thực chất mỗi tuần (xem phủ ≥ 80% ≥ 1 video kèm ≥ 1 tương tác chủ động với AI tự viết hoặc Sổ hiểu bài) · **Chỉ báo sớm:** Tỷ lệ Activation trong 7 ngày đầu · **Chỉ số canh chừng:** Tỷ lệ tua qua câu hỏi giữa video (`tua_qua_cau_hoi = 1`) và tỷ lệ hỏi lặp về cùng câu (`lan_hoi_thu_ve_cung_cau >= 2`) / độ trễ AI p95 (`do_tre_ms`).
 
 ## Ba giả thuyết
-1. Người học … thì … nhiều hơn, vì ….
-2.
-3.
+1. Người học **tự viết câu hỏi cho Snoop hoặc trả lời bạn học AI** (không tính tin bấm nút) thì **tỷ lệ hoàn thành video thực chất và tỷ lệ quay lại tuần sau (W1 retention)** cao hơn nhóm chỉ xem video, vì việc gỡ vướng kịp thời giúp họ không bỏ dở giữa bài.
+2. Phần lớn tin nhắn gửi tới Trợ giảng AI là **tin bị động** (`bam_nut`, `dap_ngan`) hoặc không về bài (`coc_loc`, `ngoai_bai`) thay vì hỏi đào sâu (`hoi_sau`) hay nêu ý riêng (`neu_y_rieng`), vì người học có xu hướng bấm gợi ý có sẵn khi làm sai hơn là chủ động suy nghĩ và phản biện.
+3. Trong nhóm người học hoạt động từ ngày 17/11/2026 (ngày Sổ hiểu bài ra mắt), người học **tự viết ít nhất 1 ý trong Sổ hiểu bài và nhờ Snoop nhận xét** có mức độ hoàn thành bài và quay lại cao hơn nhóm chỉ mở tab xem qua, vì việc tự diễn đạt lại bằng lời mình tạo ra cảm nhận hiểu bài rõ rệt hơn.
+
+### Soát bộ metric (Diệp: mỗi metric tính được từ file và cột nào)
+
+Mọi số dưới đây tính bằng [`scripts/chang2_nga_re.py`](./scripts/chang2_nga_re.py), theo các luật đã chọn ở 5 ngã rẽ: bỏ `dev` và `labcoach-k3`; người hoạt động là người có dấu vết ở 02/04/05/08 trong 06/10–30/11; xem hết là phủ ≥80% sau khi gộp đoạn trùng.
+
+| # | Tính được không | Số tính được | Cần sửa hoặc lưu ý khi tính |
+|---|---|---|---|
+| 1 Activation 7 ngày | Được | **30,9%** (167/540 người có đủ 7 ngày quan sát) | Mẫu số chỉ lấy người có ngày bắt đầu từ 24/11 trở về trước (để đủ 7 ngày trước 30/11). Thời điểm activation là lúc lần gửi `flushed` làm phần phủ của video vượt 80% |
+| 2 Hoàn thành video | Được | **42,3%** (2.096/4.951 cặp người × video) | Bỏ 6 video không có `do_dai_giay` khỏi cả tử và mẫu. Đơn vị là cặp người × video (xem N3) |
+| 3 Dùng AI tự viết | Được | **29,9%** (178/596 người hoạt động); tính cả tin bấm nút thì 34,9% (208/596) | Data không có cột đánh dấu tin bấm nút, phải nhận theo mẫu câu: 434 tin "giải thích giúp mình đoạn này…" và 105 tin "Vì sao mình chọn sai câu này?". Câu người học tự chép lại từ slide thì không bắt được (luật 10 ở Chặng 3) |
+| 4 Dùng sâu Sổ | Được | **7,9%** (25/317 người hoạt động từ 17/11) | Hai nguồn **lệch nhau**: theo `so_hieu_bai_reviewed` ở 08 thì 25 người, theo `so_lan_nho_nhan_xet ≥ 1` ở 07 thì 27 người. Có 2 người file 07 ghi là đã được nhận xét mà file 08 không có sự kiện `reviewed`. Lúc dùng thử, Diệp cũng không thấy sự kiện `reviewed` nào phía trình duyệt, nên có thể sự kiện này được ghi ở server hoặc bị mất. Nhóm chọn 08 (25 người) để thống nhất với cách định nghĩa bằng sự kiện, và ghi chú mức lệch |
+| 5 Engagement theo tuần | Được | Trung vị **1 ngày** hoạt động mỗi tuần có hoạt động; **20,6%** số tuần-người dùng ≥2 tính năng (231/1.120) | File 07 không có cột `thoi_diem_vn`. Thời điểm viết ý là `tao_luc_vn` (hoặc `cap_nhat_luc_vn`) |
+| 6 Retention W1, W2 | Được | **W1 = 20,9%** (112/536) · **W2 = 11,9%** (61/511) | Tuần tính từ thứ Hai. Tuần 23–29/11 là tuần đủ cuối cùng; ngày 30/11 chỉ là một ngày lẻ nên không dùng làm kỳ đo. Định nghĩa "quay lại" xem N5 |
+| 7 North Star theo tuần | Được | Tuần 16/11: **48 người** (23,5% người hoạt động trong tuần) · tuần 23/11: **27 người** (10,9%) | Cần cột thời gian ở 07 (`tao_luc_vn`) để biết ý được viết trong tuần nào. Bảng metric ghi `so_lan_nho_nhan_xet` là chưa đủ |
+| 8 Canh chừng | Tính được, nhưng **(a) và (c) yếu** | (a) tua qua câu hỏi: 0,4% (25/5.760 lượt tua) · (b) độ trễ AI p50 / p95 = 2,4 / 5,6 giây · (c) hỏi lặp ≥2 lần: 11,9% (26/219 tin) | (a) gần như luôn bằng 0, nên ít tín hiệu; lúc dùng thử, Diệp tua qua gần hết phần 1 mà `crossed_stop` vẫn là false; nhiều khả năng phần đó không có câu hỏi, vì xem tới 3:44 cũng không gặp câu nào. (c) chỉ có ở 219 tin, vì chỉ ghi khi người học đang làm bài. Đề xuất thêm một chỉ số canh chừng: **% cặp có `video_ended` nhưng phủ <80%** (90 cặp), vì đây là thứ sẽ tăng nếu ai đó đẩy số "xem hết" bằng cách tua |
+
+Ba giả thuyết: **GT1** và **GT3** kiểm được bằng số đếm (nhưng GT3 chỉ có 27 người viết Sổ, mẫu rất nhỏ). **GT2** cần nhãn A từ Chặng 3.
 
 ## Lọc tài khoản (Bước 2)
 Lọc những nhóm nào, dựa vào cột hay hành vi nào, bao nhiêu tài khoản, các số chính đổi bao nhiêu:
+
+**Lọc ra 26 tài khoản: `dev` (5) và `labcoach-k3` (21). Giữ lại 2.089 tài khoản.**
+
+| Nhóm | Số tài khoản | Có dấu vết | Quyết định và căn cứ |
+|---|---|---|---|
+| `dev` | 5 | 3 | **Bỏ.** Căn cứ theo tên nhóm **và** hành vi: tin đầu tiên của cả hệ thống (T00001) là của `dev`; nhóm này có tin thử kiểu "hi" lặp lại, tin tiếng Trung (T00080), câu ngoài bài (T00003); hoạt động trải dài 16/09–19/11 qua mọi đợt học; dùng Sổ hiểu bài ngay ngày ra mắt (23 thao tác). Chiếm **134/2.213 tin chat (6,1%)**, và hai tài khoản `dev` đứng **hạng 1 và hạng 4** về số tin. Không lọc thì "người dùng AI tích cực nhất" là tài khoản nội bộ |
+| `labcoach-k3` | 21 | 0 | **Bỏ.** Tên nhóm cho thấy đây là người hỗ trợ (coach). Hiện không có dấu vết nào nên không đổi số, nhưng vẫn bỏ khỏi mẫu số "tổng tài khoản" |
+| `(không ghi)` | 53 | 9 | **Giữ.** Tài khoản được tạo lẻ từ 12/09 tới 29/11, không theo kiểu nhập hàng loạt. Nhưng hành vi giống người học đăng ký muộn: tạo xong là xem nội dung ngày 1 (hoặc ngày 4/26 như lớp 3A/3B) và hỏi về bài (T00465, T00468). Có vài tin gõ thử ("hi" lặp lại), nhưng không khác người học thật. Bỏ nhóm này chỉ đổi số rất ít (xem bảng dưới) |
+| `2A`, `2B`, `AI20K Level 2` | 148, 148, 362 | 0, 1, 17 | **Giữ**, vì là lớp thật. Nhưng gần như không hoạt động, nên tỷ lệ chia cho "tổng tài khoản" sẽ rất thấp và không nói lên gì (xem N4) |
+| `3A`, `3B` (K4) | 329, 328 | 108, 61 | **Giữ**, vì là khoá trước (K4), hoạt động chủ yếu từ 09 tới giữa 10. Có 19 tin dò hệ thống (đòi xem lời dặn, hỏi model gì), nhưng đó là hành vi của người học, sẽ gắn nhãn `ngoai_bai` ở Chặng 3, không phải lý do để bỏ tài khoản |
+| `AI20K Level 3-4` | 721 | 487 | **Giữ**, nhóm chính. Người nhắn nhiều nhất (72 tin trong 2 ngày) là người học thật, nhưng **gần như toàn bộ là tin bấm nút** → ghi chú cho Chặng 4 |
+
+**Các số chính đổi bao nhiêu** (khoảng 06/10–30/11):
+
+| Số chính | Không lọc | **Bỏ `dev` + `labcoach-k3` (chọn)** | Bỏ thêm `(không ghi)` |
+|---|---|---|---|
+| Người hoạt động | 599 | **596** | 589 |
+| Cặp người × video xem hết | 41,8% (2.105/5.030) | **42,3% (2.096/4.951)** | 42,5% (2.095/4.931) |
+| Người hoạt động dùng AI tự viết | 30,1% (180/599) | **29,9% (178/596)** | 29,7% (175/589) |
+| Số tin chat | 1.729 | **1.656** | 1.636 |
+
+Lọc làm các tỷ lệ đổi rất ít, vì `dev` chỉ có 3 người. Nhưng `dev` làm sai lệch **số đếm và bảng xếp hạng**: 134 tin chat, 1.278 dấu vết video, và hạng 1 về số tin. Đây chính là chỗ Chặng 3 (lấy mẫu tin) và Chặng 4 (chọn pro user) sẽ bị lệch nếu không lọc.
 
 ## Năm ngã rẽ (Bước 3)
 
 | # | Ngã rẽ | Phương án chọn | Số | Phương án bỏ | Số | Vì sao chọn |
 |---|---|---|---|---|---|---|
-| N1 | Lọc tài khoản | | | | | |
-| N2 | Ai là người hoạt động, trong khoảng thời gian nào | | | | | |
-| N3 | Thế nào là xem hết (và một lượt xem là gì) | | | | | |
-| N4 | Ai dùng Sổ hiểu bài, mẫu số | | | | | |
-| N5 | Thế nào là quay lại | | | | | |
+| N1 | Lọc tài khoản | Bỏ `dev` + `labcoach-k3` (26 tài khoản) theo tên nhóm **và** hành vi; giữ `(không ghi)` | 596 người hoạt động · xem hết 42,3% · dùng AI tự viết 29,9% · 1.656 tin chat | (a) Không lọc · (b) bỏ thêm `(không ghi)` | (a) 599 · 41,8% · 30,1% · 1.729 tin · (b) 589 · 42,5% · 29,7% · 1.636 tin | `dev` là tài khoản nội bộ (tin thử, tiếng Trung, hoạt động qua mọi đợt) và đứng hạng 1 về số tin. `(không ghi)` có hành vi như người học đăng ký muộn; bỏ nhóm này chỉ làm mất 7 người thật mà các tỷ lệ gần như không đổi |
+| N2 | Ai là người hoạt động, trong khoảng thời gian nào | Có ≥1 dòng ở **02, 04, 05 hoặc 08** trong **06/10–30/11** (06/10 là ngày muộn nhất mà 02, 04, 05 đã cùng bắt đầu ghi). Không tính 06 | **596 người** | (a) Toàn bộ data từ 16/09 · (b) tỷ lệ lệch khoảng: lấy người tự viết AI trên toàn bộ file 05 (từ 16/09) chia cho người có phiên trên toàn bộ file 02 (từ 25/09) | (a) **683 người** (+87, chủ yếu lớp 3A/3B hoạt động tháng 9, khi chưa có data video) · (b) **43,9%** (267/608), so với 29,9% khi cùng khoảng | Tử số và mẫu số phải cùng khoảng thời gian. Nếu tính từ 16/09, 87 người chỉ có chat hoặc phiên nhưng **không thể có** dấu vết video (file 04 bắt đầu 06/10), nên các tỷ lệ về video bị kéo xuống oan. Không tính 06 vì đó là lời bạn học AI do hệ thống tự hiện; thực tế thêm 06 cũng không đổi số (vẫn 596). Trong khoảng đã chọn, **0 người** có chat mà không có phiên |
+| N3 | Thế nào là xem hết (và một lượt xem là gì) | Một lượt = **cặp người × video**; xem hết = **hợp các đoạn đã phát (đoạn trùng tính 1 lần) ≥ 80%** `do_dai_giay` | **42,3%** (2.096/4.951 cặp) | (a) Có `video_ended` · (b) cộng thô các đoạn ≥80% · (c) một lượt = mỗi lần mở · (d) ngưỡng 70 / 90 / 95% | (a) **40,0%** (1.981) · (b) 43,2%, và có **947 cặp cộng thô vượt 100%** · (c) **23,2%** (2.245/9.679 lần mở) · (d) 43,3% / 41,1% / 39,5% | `video_ended` nói sai theo cả hai chiều: **90 cặp có `ended` nhưng phủ <80%** (63 cặp <50%, tức tua tới cuối; Diệp đã thử tua 5 giây → 313 giây vẫn ra `ended`), và **205 cặp phủ ≥80% mà không có `ended`** (đóng trang trước giây cuối). Không chọn "mỗi lần mở" vì **59,9% lần mở không phát giây nào**: app ghi `video_opened` ngay khi tải trang (Diệp thấy lúc dùng thử), và người học hay xem một video qua nhiều lần mở. Ngưỡng 80% để chừa phần kết hoặc credit; từ 70% lên 95% số chỉ đổi 3,8 điểm |
+| N4 | Ai dùng Sổ hiểu bài, mẫu số | Người dùng = **viết ≥1 ý** (có dòng ở 07); mẫu số = **người hoạt động từ 17/11** | **8,5%** (27/317) | (a) Mở tab là dùng · (b) mẫu số là tổng tài khoản · (c) mẫu số là người hoạt động 06/10–30/11 | (a) mở tab / người hoạt động từ 17/11 = **36,3%** (115/317) · (b) viết / tổng tài khoản = **1,3%** (27/2.089); mở tab / tổng tài khoản = 5,5% · (c) viết / người hoạt động 06/10–30/11 = 4,5% (27/596) | Mở tab chưa phải dùng: 115 người mở nhưng chỉ 27 người viết. Mẫu số "tổng tài khoản" gồm hơn 1.400 tài khoản chưa từng vào app, còn "hoạt động từ 06/10" gồm người đã nghỉ trước khi Sổ ra mắt. Cả hai đều không công bằng với tính năng mới. Thêm: 63% người viết (17/27) có viết lại sau nhận xét |
+| N5 | Thế nào là quay lại | Đếm **ngày**, không đếm phiên: tuần sau có ≥1 **ngày có hành vi học** (xem hết ≥1 video, gửi tin tự viết cho AI, hoặc viết Sổ) | **W1 = 20,9%** (112/536) · W2 = 11,9% (61/511) | (a) Tuần sau có `session_started` (đếm phiên) · (b) tuần sau có bất kỳ dấu vết nào | (a) W1 = **26,7%** (143/536) · W2 = 19,0% · (b) W1 = **42,4%** (227/536) · W2 = 33,9% | Phiên là thước đo hỏng: **37% số ngày có xem video không có `session_started`** (để tab mở qua ngày), trong khi một ngày có thể có tới **51 phiên** (trung vị 2; 35 người có >3 phiên trong một ngày; lúc dùng thử, Diệp tải trang trong 28 phút ra 12 phiên). "Bất kỳ dấu vết" thì tính cả người chỉ mở trang rồi thoát. Chọn "ngày có hành vi học" để khớp định nghĩa retention ở Bước 1 (đo giá trị, không đo lượt mở) |
 
 ## Kiểm tay 10 cặp người × video (Bước 4)
+
+> Ngọc làm. Diệp đã lấy sẵn 10 cặp ngẫu nhiên (seed 20) trong [`kiem-tay-10-cap.csv`](./kiem-tay-10-cap.csv), kèm kết quả theo luật. Mở `04_video_events.csv`, lọc theo `ma_hv` và `video`, tự đọc từng dòng rồi so.
+
 Khớp … / 10. Những trường hợp lệch và vì sao:
 
 ## Đối chiếu với AI (Bước 4)
+
+> Diệp hỏi một công cụ AI không lấy dữ liệu để huấn luyện, đưa nguyên các file trong `data/` và hai câu hỏi đúng như đề, **không gợi ý luật nào**. Ghi tên công cụ và model.
+
 **Câu hỏi 1:** "Bao nhiêu % người học xem hết video?"
 - Câu trả lời của AI (dán nguyên):
-- Số của chúng tôi:
-- Khác ở đâu, vì sao, bên nào đúng hơn theo tiêu chí nào:
+- Số của chúng tôi: **42,3%** số cặp người × video có mở đã xem hết (2.096/4.951). Tính theo người: **35,4%** người có mở video đã xem hết ít nhất 1 video (209/591). Luật: bỏ `dev`/`labcoach-k3`; phủ ≥80% sau khi gộp đoạn trùng; bỏ 6 video không có độ dài.
+- Khác ở đâu, vì sao, bên nào đúng hơn theo tiêu chí nào: *(viết sau khi có câu trả lời. Các cách tính "ngây thơ" AI hay dùng, đã tính sẵn để nhận ra:)*
+  - `video_ended` / `video_opened`, đếm dòng: **22,5%** (2.264/10.082). Sai đơn vị (mỗi lần mở) và tin `ended`.
+  - Người có `video_ended` / người có `video_opened`: **36,0%** (214/594). Không lọc `dev`, tin `ended`.
+  - Cộng thô `cac_doan_da_xem` / `do_dai_giay`: có 947 cặp vượt 100%.
+  - Tiêu chí so: (1) có lọc tài khoản nội bộ không; (2) đơn vị là gì; (3) có gộp đoạn trùng không; (4) có nói ra các cách tính khác không.
 
 **Câu hỏi 2:** "Bao nhiêu % người học dùng trợ giảng AI?"
 - Câu trả lời của AI:
-- Số của chúng tôi:
-- Khác ở đâu, vì sao:
+- Số của chúng tôi: **29,9%** người hoạt động có ≥1 tin **tự viết** (178/596). Nếu tính cả tin bấm nút: 34,9% (208/596).
+- Khác ở đâu, vì sao: *(các cách tính ngây thơ đã tính sẵn:)*
+  - Người có chat / 2.115 tài khoản: **14,1%** (299/2.115). Mẫu số gồm hơn 1.400 tài khoản chưa từng vào app, và tính cả `dev`.
+  - Người có chat / người có phiên ở 02: **48,9%** (299/611). Tử số (05, từ 16/09) và mẫu số (02, từ 25/09) lệch khoảng thời gian, và tính cả tin bấm nút.
 
 ## Dashboard (Bước 5)
 
