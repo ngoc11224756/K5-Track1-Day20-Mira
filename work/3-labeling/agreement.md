@@ -4,7 +4,7 @@
 |---|---|---|
 | Người 1 với người 2 (trước khi chốt) | 28 | 93,3% |
 | Model (prompt v1) với nhãn chốt | 24 | 80,0% |
-| Model (prompt v2) với nhãn chốt | | |
+| Model (prompt v2) với nhãn chốt, **chỉ đo trên nửa sau stt 16–30** | 13 / 15 | 86,7% (v1 trên cùng 15 tin: 11/15 = 73,3%) |
 
 Chia đôi phiếu theo `stt` để không sửa prompt và chấm trên cùng một nhóm tin:
 - Prompt v1 với nhãn chốt: nửa đầu (stt 1–15) khớp **13/15**, nửa sau (stt 16–30) khớp **11/15**.
@@ -44,6 +44,24 @@ Ba tin sai khác: T00852 (`coc_loc` → `tu_hoi`), T00975 (`dap_ngan` → `hoi_s
 - Nhóm **không sửa nhãn chốt sau khi đã xem kết quả model**, để con số 80% không bị đẩy lên giả. Ba tin này được ghi lại để bàn khi viết prompt v2 và codebook.
 
 **Lỗi được dùng để sửa prompt v2:** chỉ T00911 và T00852, vì chỉ hai tin này nằm ở nửa đầu.
+
+## Prompt v2 trên nửa sau (stt 16–30)
+
+Chạy bằng cùng model `claude-sonnet-5-5`, một agent, 15 tin xáo trộn, kèm đúng ngữ cảnh như v1. Nhãn lưu ở `labels_v2_nua_sau.csv`. **Kết quả: 13/15, so với 11/15 của v1.**
+
+| stt | Mã tin | Nhãn chốt | v1 | v2 | Ghi chú |
+|---|---|---|---|---|---|
+| 20 | T01301 | coc_loc | tu_hoi | **coc_loc** ✓ | Được sửa nhờ luật 5 mới (cụm cụt không có từ hỏi). Đây là lỗi cùng kiểu với T00852 ở nửa đầu, nên sửa có tác dụng ra ngoài tin dùng để sửa. |
+| 24 | T01544 | tu_hoi | bam_nut | **tu_hoi** ✓ | v2 không sửa luật 10. Tin này đúng lại có thể do v2 nhấn "câu hỏi rõ ràng", hoặc do model chạy khác giữa hai lần. Không tính đây là công của v2. |
+| 23 | T00975 | dap_ngan | hoi_sau | hoi_sau ✗ | Cả hai bản đều gắn theo luật 4 (xin giải thích lại). Khả năng cao nhãn chốt sai, xem phần trên. |
+| 29 | T00421 | ngoai_bai | tu_hoi | tu_hoi ✗ | Cả hai bản đều gắn theo luật 9. Khả năng cao nhãn chốt sai, xem phần trên. |
+
+Bảng nhầm lẫn của v2 trên 15 tin: hàng `coc_loc` khớp 2/2, `bam_nut` khớp 3/3, `tu_hoi` khớp 5/5, `hoi_sau` khớp 2/2. Hai lỗi còn lại: 1 tin chốt `ngoai_bai` bị gắn `tu_hoi`, 1 tin chốt `dap_ngan` bị gắn `hoi_sau`.
+
+Đọc kết quả cho đúng:
+- **15 tin là quá ít.** 11 lên 13 chỉ là chênh 2 tin, và chỉ có 1 tin (T01301) chắc chắn đúng lại nhờ phần sửa. Mỗi bản mới chạy một lần, nên có thể thay đổi giữa các lần chạy. v1 chạy trong lô khoảng 110 tin, v2 chạy trong lô 15 tin.
+- Hai lỗi còn lại không do prompt. Chúng là chỗ nhãn chốt đi ngược luật 4 và luật 9. Muốn lên cao hơn thì phải xem lại codebook hoặc nhãn chốt, không phải sửa thêm prompt.
+- v2 **chưa chạy lại trên mẫu 300 tin**. Phân bố bên dưới vẫn là của v1. Luật 5 mới có thể đẩy một phần `tu_hoi` sang `coc_loc`.
 
 ## Phân bố nhãn trên toàn bộ (hoặc mẫu)
 

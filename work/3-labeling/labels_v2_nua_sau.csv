@@ -1,0 +1,16 @@
+ma_tin,nhan_A,nhan_B,ly_do_ngan
+T00350,coc_loc,khac,luật 6: quá mơ hồ không rõ yêu cầu
+T00421,tu_hoi,dinh_huong_khoa_hoc,luật 9: hỏi về lớp học để biết
+T00975,hoi_sau,tuong_tac_hoc_tap,luật 4: xin AI giải thích lại câu hỏi
+T01068,tu_hoi,hieu_khai_niem,luật 5: hỏi định nghĩa rõ ràng
+T01075,tu_hoi,hieu_khai_niem,luật 3: sang ý khác nên là tự hỏi
+T01080,hoi_sau,hieu_khai_niem,luật 3: nối ý lượt trước bằng từ nối nhưng
+T01097,dap_ngan,tuong_tac_hoc_tap,luật 8: trả lời ngắn không thêm lý do
+T01301,coc_loc,khac,luật 5: cụm cụt không có từ hỏi
+T01376,tu_hoi,hieu_khai_niem,luật 5: ngắn nhưng có từ để hỏi
+T01544,tu_hoi,hieu_khai_niem,luật 9: câu hỏi rõ về so sánh khái niệm
+T01826,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen sinh ra
+T01993,hoi_sau,hieu_khai_niem,luật 3: nối lượt trước báo vẫn chưa hiểu
+T02079,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen sinh ra
+T02139,bam_nut,hieu_khai_niem,luật 1: nút vì sao chọn sai
+T02188,tu_hoi,hieu_khai_niem,luật 3: sang ý khác là tự hỏi

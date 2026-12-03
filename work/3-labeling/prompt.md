@@ -69,7 +69,7 @@ ma_tin,nhan_A,nhan_B,ly_do_ngan
 1. **Từ lỗi `T00852` (nhãn chốt `coc_loc` → v1 gắn `tu_hoi`):** Làm rõ ranh giới giữa `coc_loc` và `tu_hoi` ở **Luật 5 & Luật 6**: câu ngắn chỉ được xếp `tu_hoi` khi có **ý hỏi rõ ràng** (có từ để hỏi như *"là gì", "như thế nào", "tại sao"*, dấu `?`, hoặc yêu cầu rõ ràng). Cụm danh từ cụt 2–4 chữ không có từ để hỏi và không rõ người học muốn gì (đặc biệt khi lặp lại cụm cụt giống tin ngay trước) thì xếp `coc_loc`, không tự suy diễn thành `tu_hoi`.
 2. **Từ lỗi `T00911` (nhãn chốt `neu_y_rieng` → v1 gắn `dap_ngan`):** Làm rõ **Luật 8** về ranh giới `dap_ngan` vs `neu_y_rieng`: khi AI hỏi câu đánh giá/khuyến nghị mở (không phải chọn đáp án A/B/C), nếu người học chỉ gật/lắc hoặc chép lại đáp án không có lập luận thì vẫn là `dap_ngan`; chỉ gắn `neu_y_rieng` khi có ít nhất một dấu hiệu nêu quan điểm/lập luận rõ (như lý do *"vì..."*, ví dụ riêng, so sánh, phản biện, hoặc lời khuyên/đánh giá rõ lập trường trước tình huống AI đặt ra).
 
-*(Chờ chạy lại prompt v2 trên 15 tin nửa sau stt 16–30 bằng cùng model `claude-sonnet-5-5` để so với mức 11/15 của v1.)*
+**Kết quả:** đã chạy prompt v2 trên 15 tin nửa sau (stt 16–30) bằng cùng model `claude-sonnet-5-5`, khớp **13/15** (v1 trên cùng 15 tin: 11/15). Chi tiết xem `agreement.md`, nhãn lưu ở `labels_v2_nua_sau.csv`.
 
 ```
 VAI VÀ NHIỆM VỤ
