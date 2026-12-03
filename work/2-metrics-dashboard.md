@@ -108,23 +108,73 @@ Lọc làm các tỷ lệ đổi rất ít, vì `dev` chỉ có 3 người. Như
 
 ## Đối chiếu với AI (Bước 4)
 
-> Diệp hỏi một công cụ AI không lấy dữ liệu để huấn luyện, đưa nguyên các file trong `data/` và hai câu hỏi đúng như đề, **không gợi ý luật nào**. Ghi tên công cụ và model.
+**Công cụ:** Claude Code, một agent `general-purpose` (Claude Opus 5.5) **mở mới, không có ngữ cảnh**. Agent chỉ được đưa thư mục `data/` cùng đúng hai câu hỏi của đề, không được gợi ý luật nào, và bị cấm đọc `work/` và `docs/` để không thấy số của nhóm. Hỏi ngày 03/12/2026.
+
+**Câu trả lời của AI (dán nguyên):**
+
+> ## Kết quả
+>
+> 1. **Bao nhiêu % người học xem hết video? Khoảng 33%** (197 trên 591 người học có mở video).
+> 2. **Bao nhiêu % người học dùng trợ giảng AI? Khoảng 43%** (297 trên 683 người học có hoạt động trong app). Nếu tính trên toàn bộ tài khoản thì chỉ khoảng 14%.
+>
+> Cả hai câu hỏi đều chưa nói rõ "người học" là ai và "xem hết" nghĩa là gì, nên con số thay đổi nhiều theo cách định nghĩa. Bảng ở cuối có các cách tính khác.
+>
+> ## Cách tính chung
+>
+> - **Người học:** lấy từ `01_learners.csv` (2.115 tài khoản). Tôi bỏ 26 tài khoản không phải người học: nhóm `dev` (5) và `labcoach-k3` (21). Còn lại **2.089** người học.
+> - **Hơn 2/3 số tài khoản không có dấu vết nào trong log.** Chỉ 683 người có ít nhất một dòng trong các file 02, 04, 05 hoặc 06. Vì vậy mẫu số "toàn bộ tài khoản" sẽ kéo tỷ lệ xuống rất thấp.
+> - **Các file bắt đầu ghi ở ngày khác nhau:** chat trợ giảng (05) từ 16/09, phiên app (02) từ 25/09, sự kiện video (04) từ 06/10. Hoạt động trước các mốc này không được tính.
+>
+> ## Câu 1: xem hết video, khoảng 33%
+>
+> - **Dữ liệu:** file `04_video_events.csv`, cột `cac_doan_da_xem` của sự kiện `video_segments_flushed` (các đoạn giây đã xem), và độ dài video ở `03_videos.csv`, cột `do_dai_giay`.
+> - **Luật "xem hết":** với mỗi cặp (người học, video), tôi gộp các đoạn đã xem, bỏ phần trùng nhau, rồi chia cho độ dài video. Phần đã xem **≥ 90%** thì tính là xem hết.
+> - **Vì sao không dùng sự kiện `video_ended`:** sự kiện này có thể xảy ra khi tua thẳng tới cuối. Kiểm tra cho thấy 115 cặp có `video_ended` nhưng xem chưa tới 90%.
+> - **Tử số:** 197 người học xem hết ít nhất một video.
+> - **Mẫu số:** 591 người học có mở ít nhất một video.
+> - **Kết quả:** 197 / 591 = **33,3%**.
+>
+> ## Câu 2: dùng trợ giảng AI, khoảng 43%
+>
+> - **Dữ liệu:** file `05_tutor_chat.csv`, mỗi dòng là một tin người học chủ động gửi cho AI. Tính tất cả các kiểu `question`, `reply` và `mention`.
+> - **Không tính file `06_ai_classmate_messages.csv`:** đó là lúc AI tự lên tiếng, người học không làm gì.
+> - **Tử số:** 297 người học đã gửi ít nhất một tin. Mỗi người gửi trung bình 3 tin, ít nhất là 1.
+> - **Mẫu số:** 683 người học có hoạt động trong app.
+> - **Kết quả:** 297 / 683 = **43,5%**.
+>
+> ## Các cách tính khác
+>
+> | Cách tính | Kết quả |
+> |---|---|
+> | Câu 1, mẫu số là toàn bộ 2.089 người học | 197 / 2.089 = 9,4% |
+> | Câu 1, tính theo lượt (người học, video) thay vì theo người | 40,8% trong 4.982 lượt mở video được xem hết |
+> | Câu 1, ngưỡng 80% thay vì 90% | 35,4% |
+> | Câu 1, ngưỡng 95% thay vì 90% | 32,5% |
+> | Câu 1, người xem hết mọi video mình đã mở | 3 người (khoảng 0,5%) |
+> | Câu 2, mẫu số là toàn bộ 2.089 người học | 297 / 2.089 = 14,2% |
+> | Câu 2, mẫu số là 591 người có mở video | 218 / 591 = 36,9% |
+> | Câu 2, chỉ tính tin kiểu `question` | 288 người, khoảng 42% |
+>
+> Script nằm ở `…\scratchpad\ai-check\a.py`. Tôi không sửa gì trong `data/` và không trích chữ người học viết.
 
 **Câu hỏi 1:** "Bao nhiêu % người học xem hết video?"
-- Câu trả lời của AI (dán nguyên):
-- Số của chúng tôi: **42,3%** số cặp người × video có mở đã xem hết (2.096/4.951). Tính theo người: **35,4%** người có mở video đã xem hết ít nhất 1 video (209/591). Luật: bỏ `dev`/`labcoach-k3`; phủ ≥80% sau khi gộp đoạn trùng; bỏ 6 video không có độ dài.
-- Khác ở đâu, vì sao, bên nào đúng hơn theo tiêu chí nào: *(viết sau khi có câu trả lời. Các cách tính "ngây thơ" AI hay dùng, đã tính sẵn để nhận ra:)*
-  - `video_ended` / `video_opened`, đếm dòng: **22,5%** (2.264/10.082). Sai đơn vị (mỗi lần mở) và tin `ended`.
-  - Người có `video_ended` / người có `video_opened`: **36,0%** (214/594). Không lọc `dev`, tin `ended`.
-  - Cộng thô `cac_doan_da_xem` / `do_dai_giay`: có 947 cặp vượt 100%.
-  - Tiêu chí so: (1) có lọc tài khoản nội bộ không; (2) đơn vị là gì; (3) có gộp đoạn trùng không; (4) có nói ra các cách tính khác không.
+- **Câu trả lời của AI:** **33,3%** (197/591 người có mở video đã xem hết ≥1 video, ngưỡng ≥90% sau khi gộp đoạn trùng).
+- **Số của chúng tôi:** **42,3%** số cặp người × video có mở đã xem hết (2.096/4.951). Tính theo người: **35,4%** người có mở video đã xem hết ít nhất 1 video (209/591). Luật: bỏ `dev`/`labcoach-k3`; phủ ≥80% sau khi gộp đoạn trùng; bỏ 6 video không có độ dài.
+- **Khác ở đâu, vì sao, bên nào đúng hơn theo tiêu chí nào:**
+  - **Giống nhau ở phần luật cốt lõi.** AI cũng tự lọc `dev` + `labcoach-k3`, cũng gộp đoạn trùng, cũng không tin `video_ended` (AI đếm 115 cặp có `ended` mà phủ <90%; nhóm đếm 90 cặp có `ended` mà phủ <80%). Ở cùng định nghĩa thì **hai bên ra đúng một số**: theo người, ngưỡng 80% thì AI ra 35,4% và nhóm ra 35,4% (209/591).
+  - **Khác 1, đơn vị:** AI chọn đơn vị là **người** ("có ít nhất 1 video xem hết"), nhóm chọn **cặp người × video**. Câu hỏi "xem hết video" thì nghe giống hỏi theo người, nhưng một người mở 20 video và xem hết 1 cũng được tính là "xem hết". Chính AI cũng thấy chỉ **3 người** xem hết mọi video mình mở. Đơn vị cặp đo đúng hơn việc từng video có được xem trọn hay không, và là đơn vị nhóm dùng cho thẻ KPI và đường bỏ dở ở phần B.
+  - **Khác 2, ngưỡng:** AI dùng 90% nhưng **không nói vì sao chọn 90%**. Nhóm dùng 80% và đã kiểm tay (khớp 9/10; cặp lệch duy nhất là cặp #4, phủ 80,8%, chính là trường hợp sát ngưỡng).
+  - **Khác 3, mẫu số khi tính theo lượt:** AI ra 40,8% trên **4.982** cặp, nhóm ra 41,1% trên **4.951** cặp ở cùng ngưỡng 90%. Nhóm kiểm lại: 31 cặp chênh lệch đều thuộc **6 video không có `do_dai_giay`**. AI để các cặp này ở mẫu số, nhưng chúng không bao giờ có thể "xem hết", nên kéo tỷ lệ xuống oan.
+  - **Bên nào đúng hơn:** về con số, hai bên **ngang nhau**, vì đều có luật, có lọc, có nói ra các cách tính khác. AI làm tốt hơn mong đợi ở chỗ tự nêu ngã rẽ. Nhóm hơn ở ba điểm: (1) có kiểm tay để chọn ngưỡng; (2) loại đúng 6 video không đo được; (3) có bằng chứng từ dùng thử app cho thấy `video_ended` và `video_opened` nói sai (tua 5 → 313 giây vẫn có `ended`; 59,9% lần mở không phát giây nào), còn AI chỉ suy luận rằng "có thể" như vậy.
 
 **Câu hỏi 2:** "Bao nhiêu % người học dùng trợ giảng AI?"
-- Câu trả lời của AI:
-- Số của chúng tôi: **29,9%** người hoạt động có ≥1 tin **tự viết** (178/596). Nếu tính cả tin bấm nút: 34,9% (208/596).
-- Khác ở đâu, vì sao: *(các cách tính ngây thơ đã tính sẵn:)*
-  - Người có chat / 2.115 tài khoản: **14,1%** (299/2.115). Mẫu số gồm hơn 1.400 tài khoản chưa từng vào app, và tính cả `dev`.
-  - Người có chat / người có phiên ở 02: **48,9%** (299/611). Tử số (05, từ 16/09) và mẫu số (02, từ 25/09) lệch khoảng thời gian, và tính cả tin bấm nút.
+- **Câu trả lời của AI:** **43,5%** (297/683 người có hoạt động, tính mọi tin trong `05`).
+- **Số của chúng tôi:** **29,9%** người hoạt động có ≥1 tin **tự viết** (178/596). Nếu tính cả tin bấm nút: 34,9% (208/596).
+- **Khác ở đâu, vì sao:**
+  - **Khác 1, tin bấm nút:** AI coi **mọi** dòng trong `05` là "người học chủ động gửi", kể cả **539 tin do app tự điền** khi bấm nút (434 tin bôi đen slide và 105 tin "Vì sao mình chọn sai câu này?"). Diệp đã thấy khi dùng thử: bấm "Hỏi tutor" là câu tự hiện ra, không gõ phím nào. Chỉ riêng việc tách các tin này đã làm số giảm từ 34,9% xuống 29,9%.
+  - **Khác 2, khoảng thời gian:** AI lấy toàn bộ data (683 người, chat từ 16/09). Nhóm lấy 06/10–30/11 (596 người), là khoảng mà 02, 04 và 05 đều đã ghi. 87 người chỉ có trong khoảng sớm (chủ yếu lớp 3A/3B tháng 9) là những người đã dùng chat nhưng **không thể** có dấu vết video. Vì thế, nếu ghép số này với các số về video thì tử và mẫu không cùng khoảng.
+  - **Khác 3, file tính hoạt động:** AI tính cả file 06 vào "có hoạt động", dù chính AI nói đó là lúc "người học không làm gì". Trong khoảng nhóm chọn, việc này không đổi số (vẫn 596), nhưng nó cho thấy AI không nhất quán với luật nó vừa tự đặt.
+  - **Bên nào đúng hơn:** **số của nhóm**, theo tiêu chí "đo người học **chủ động** dùng AI". Tin bấm nút là dùng **bị động** (nhãn `bam_nut`, mức 1 ở bộ nhãn A). Gộp chung sẽ thổi phồng tỷ lệ dùng AI và che mất câu hỏi của sếp: tính năng AI có làm người học tự hỏi không. AI có liệt kê các cách tính khác, nhưng **không thấy ngã rẽ "tin bấm nút"**, ngã rẽ quan trọng nhất của câu này.
 
 ## Dashboard (Bước 5)
 
