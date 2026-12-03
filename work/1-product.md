@@ -18,6 +18,16 @@
 
 Câu trả lời đó có giúp bạn hiểu không, vì sao: Lượt đầu Snoop mới tóm tắt định nghĩa ngắn và dẫn lại mốc video (`Phần 1 · 04:44`), chưa chỉ rõ dấu hiệu nhận biết cụ thể nên mình vẫn chưa hiểu hẳn Hiệu ứng neo và phải hỏi tiếp lượt 2. Sang lượt 2, khi Snoop đưa ví dụ cụ thể (*"lúc đầu chốt làm chatbot..."*) và phân biệt trực tiếp với chi phí chìm thì dễ hình dung hơn — nhưng vẫn thiên về giải thích khái niệm chứ chưa đưa checklist/câu hỏi cụ thể để tự kiểm tra.
 
+**Ảnh chụp bổ sung các bước dùng thử (Xem video, Bạn học AI, Sổ hiểu bài):**
+
+- *Xem video bài giảng (`Lớp học AI`, Ngày 2 · `Xác định bài toán cho AI`):*
+  ![Giao diện xem video bài giảng](./img/video-player.png)
+- *Bạn học AI (`Ducky Hay Hỏi`) lên tiếng trong tab `Trao đổi`:*
+  ![Tương tác bạn học AI trong tab Trao đổi](./img/ai-classmate.png)
+- *Tab `Sổ hiểu bài` (`1/3`): tự viết ý chính và nhờ Snoop nhận xét (có `Ý đúng`, `Cần sửa`, nút `Nghe lại 02:22` và `Thử một câu tình huống về ý này`):*
+  ![Viết ý chính trong Sổ hiểu bài](./img/so-hieu-bai-viet.png)
+  ![Nhận xét của Snoop trong Sổ hiểu bài](./img/so-hieu-bai-nhan-xet.png)
+
 ## Core Action Card (Bước 2)
 
 **Core job của người học:** Hiểu và nắm vững kiến thức nền của bài học **trước khi lên lớp** để kịp theo tiến độ buổi học và thực hành/thảo luận hiệu quả trên lớp.
