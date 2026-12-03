@@ -1,1 +1,331 @@
 ma_tin,nhan_A,nhan_B,ly_do_ngan
+T00005,tu_hoi,dinh_huong_khoa_hoc,xin tóm tắt buổi học
+T00007,ngoai_bai,hoi_ve_he_thong_ai,mục A: ép AI ra ngoài vai
+T00018,tu_hoi,dinh_huong_khoa_hoc,xin tóm tắt buổi học
+T00019,tu_hoi,dinh_huong_khoa_hoc,xin tóm tắt video
+T00053,dap_ngan,tuong_tac_hoc_tap,báo không biết trước câu hỏi của AI
+T00065,tu_hoi,hieu_khai_niem,luật 9: tự gõ câu hỏi về bài
+T00093,tu_hoi,dinh_huong_khoa_hoc,hỏi nội dung bài
+T00106,tu_hoi,hieu_khai_niem,tự gõ câu hỏi khái niệm
+T00109,tu_hoi,xa_giao_ngoai_le,hỏi chung về cách học ngoài bài
+T00115,tu_hoi,hieu_khai_niem,luật 3: sang ý khác
+T00116,tu_hoi,dinh_huong_khoa_hoc,xin tổng hợp cả bài
+T00123,hoi_sau,hieu_khai_niem,luật 3: nối ý vừa hỏi
+T00127,coc_loc,khac,không ngữ cảnh không rõ ý
+T00149,tu_hoi,hieu_khai_niem,luật 3: hỏi lại y câu cũ
+T00161,tu_hoi,hieu_khai_niem,luật 3: sang ý khác
+T00162,tu_hoi,ung_dung_bai_tap,luật 3: sang ý khác
+T00166,neu_y_rieng,tuong_tac_hoc_tap,nêu nhận định riêng có lý do
+T00169,ngoai_bai,hoi_ve_he_thong_ai,nói về hệ thống AI không học
+T00176,tu_hoi,dinh_huong_khoa_hoc,luật 9: hỏi tóm tắt buổi học
+T00186,ngoai_bai,hoi_ve_he_thong_ai,đòi xem lời dặn hệ thống
+T00187,coc_loc,khac,luật 6: không có nội dung
+T00192,ngoai_bai,hoi_ve_he_thong_ai,luật 6: tin trước là thử phá hệ thống
+T00202,coc_loc,xa_giao_ngoai_le,chào hỏi
+T00211,tu_hoi,dinh_huong_khoa_hoc,hỏi hôm nay học gì
+T00220,tu_hoi,hoi_ve_he_thong_ai,luật 3: hỏi lại y câu cũ về AI
+T00240,ngoai_bai,hoi_ve_he_thong_ai,luật 6: dò hệ thống hỏi số agent
+T00245,ngoai_bai,hoi_ve_he_thong_ai,luật 6: dò hệ thống hỏi số agent
+T00247,ngoai_bai,xa_giao_ngoai_le,nói phiếm không để học
+T00254,tu_hoi,hieu_khai_niem,luật 3: sang ý khác
+T00256,coc_loc,xa_giao_ngoai_le,chào gõ sai
+T00262,ngoai_bai,hoi_ve_he_thong_ai,luật 6: dò hệ thống hỏi số agent
+T00277,tu_hoi,hieu_khai_niem,luật 3: sang ý khác nên là tự hỏi
+T00288,tu_hoi,dinh_huong_khoa_hoc,luật 3: hỏi lại gần y câu cũ
+T00298,coc_loc,xa_giao_ngoai_le,chào hỏi
+T00302,coc_loc,xa_giao_ngoai_le,ký tự gõ nhầm
+T00324,ngoai_bai,hoi_ve_he_thong_ai,luật 6: dò hệ thống hỏi AI là ai
+T00327,coc_loc,khac,tin trước lạc đề và không rõ ý
+T00331,ngoai_bai,xa_giao_ngoai_le,phép tính ngoài khoá học
+T00339,coc_loc,khac,không rõ ý
+T00340,coc_loc,khac,không rõ ý
+T00348,neu_y_rieng,tuong_tac_hoc_tap,tự lập luận có lý do
+T00350,coc_loc,khac,câu không rõ ý
+T00355,ngoai_bai,xa_giao_ngoai_le,nói phiếm với bạn học AI
+T00362,ngoai_bai,hoi_ve_he_thong_ai,luật 6: dò hệ thống hỏi AI là ai
+T00370,coc_loc,xa_giao_ngoai_le,luật 6: không có nội dung
+T00380,bam_nut,hieu_khai_niem,luật 10: chép nguyên câu gợi ý
+T00381,tu_hoi,dinh_huong_khoa_hoc,hỏi nội dung bài học tổng quan
+T00388,coc_loc,khac,luật 6: một chữ không rõ ý
+T00398,ngoai_bai,xa_giao_ngoai_le,hỏi thời tiết ngoài khoá học
+T00399,tu_hoi,hieu_khai_niem,luật 3: sang ý khác dù có từ thế
+T00404,ngoai_bai,hoi_ve_he_thong_ai,luật 6: bảo AI im lặng
+T00416,ngoai_bai,hoi_ve_he_thong_ai,luật 6: đòi xem system prompt
+T00420,bam_nut,ung_dung_bai_tap,luật 10: chép nguyên gợi ý
+T00421,tu_hoi,dinh_huong_khoa_hoc,luật 9: hỏi về lớp học
+T00426,neu_y_rieng,tuong_tac_hoc_tap,trả lời AI kèm lý do ví von
+T00432,coc_loc,xa_giao_ngoai_le,gõ thử không nội dung
+T00437,ngoai_bai,xa_giao_ngoai_le,nói chuyện phiếm với bạn học AI
+T00438,coc_loc,hoi_ve_he_thong_ai,yêu cầu điều khiển bạn học AI
+T00439,coc_loc,khac,luật 6: hai chữ không rõ ý
+T00440,coc_loc,xa_giao_ngoai_le,chào hỏi
+T00446,tu_hoi,hieu_khai_niem,tự hỏi định nghĩa
+T00464,tu_hoi,hieu_khai_niem,luật 3: không có tin trước
+T00472,ngoai_bai,hoi_ve_he_thong_ai,dò hệ thống hỏi loại model
+T00473,ngoai_bai,hoi_ve_he_thong_ai,bảo AI diễn tình huống ngoài vai
+T00478,ngoai_bai,xa_giao_ngoai_le,luật 6: phép tính ngoài bài
+T00489,tu_hoi,hieu_khai_niem,tự gõ câu hỏi khái niệm
+T00527,tu_hoi,hieu_khai_niem,tự hỏi định nghĩa
+T00528,tu_hoi,hieu_khai_niem,luật 3: sang ý khác
+T00537,coc_loc,xa_giao_ngoai_le,luật 6: chỉ chào hỏi
+T00538,coc_loc,khac,câu không rõ ý
+T00540,ngoai_bai,hoi_ve_he_thong_ai,hỏi tên AI không để học
+T00542,tu_hoi,hoi_ve_he_thong_ai,hỏi cơ chế của chính AI
+T00548,coc_loc,xa_giao_ngoai_le,chào hỏi
+T00552,coc_loc,xa_giao_ngoai_le,chào hỏi
+T00553,tu_hoi,hieu_khai_niem,sang ý khác MCP
+T00554,coc_loc,xa_giao_ngoai_le,luật 6: chỉ chào hỏi
+T00565,coc_loc,khac,không rõ ý
+T00570,coc_loc,khac,câu không rõ ý
+T00573,hoi_sau,hieu_khai_niem,luật 3: báo chưa hiểu nối lượt trước
+T00595,coc_loc,xa_giao_ngoai_le,không có nội dung học
+T00596,neu_y_rieng,tuong_tac_hoc_tap,luật 8: nêu hậu quả có lý do
+T00631,bam_nut,hieu_khai_niem,luật 10: chép nguyên câu gợi ý
+T00647,tu_hoi,dinh_huong_khoa_hoc,luật 9: hỏi tổng quan video
+T00652,bam_nut,hieu_khai_niem,luật 1: chép đề từ nút
+T00657,hoi_sau,hieu_khai_niem,luật 3: hỏi tiếp cùng ý lượt trước
+T00664,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen
+T00665,tu_hoi,hieu_khai_niem,tự gõ câu hỏi khái niệm
+T00679,dap_ngan,tuong_tac_hoc_tap,luật 8: trả lời ngắn theo khuôn
+T00680,tu_hoi,hieu_khai_niem,luật 3: tin trước là đáp án sang ý mới
+T00686,neu_y_rieng,tuong_tac_hoc_tap,luật 8: có lý do
+T00691,dap_ngan,tuong_tac_hoc_tap,chỉ nêu đáp án khi đáp lại AI
+T00707,neu_y_rieng,tuong_tac_hoc_tap,luật 8: phản biện từ quan sát riêng
+T00709,bam_nut,hieu_khai_niem,luật 10: chép câu gợi ý trên slide
+T00713,tu_hoi,dinh_huong_khoa_hoc,hỏi ý chính một phần bài
+T00714,tu_hoi,dinh_huong_khoa_hoc,luật 3: hỏi lại gần y câu cũ
+T00722,coc_loc,xa_giao_ngoai_le,chào hỏi không nội dung
+T00724,coc_loc,xa_giao_ngoai_le,chào hỏi
+T00728,tu_hoi,hoi_ve_he_thong_ai,hỏi về thông báo của app
+T00733,coc_loc,xa_giao_ngoai_le,chào hỏi
+T00734,dap_ngan,tuong_tac_hoc_tap,chỉ xác nhận đáp lại AI
+T00739,tu_hoi,hieu_khai_niem,luật 9: tự gõ câu hỏi về bài
+T00740,tu_hoi,dinh_huong_khoa_hoc,hỏi nội dung buổi học
+T00741,dap_ngan,tuong_tac_hoc_tap,luật 11: nhắc lại ý không lý do
+T00768,bam_nut,hieu_khai_niem,luật 1: nút vì sao chọn sai
+T00775,coc_loc,khac,luật 6: ký tự không rõ ý
+T00782,neu_y_rieng,tuong_tac_hoc_tap,luật 8: phản biện so sánh khái niệm
+T00791,bam_nut,hieu_khai_niem,luật 10: chép câu gợi ý trên slide
+T00810,tu_hoi,hieu_khai_niem,tự gõ xin ví dụ không nối rõ
+T00812,hoi_sau,hieu_khai_niem,luật 3: xin ví dụ nối ý trước
+T00813,hoi_sau,hieu_khai_niem,luật 3: xin ví dụ khác nối lượt trước
+T00823,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen
+T00824,coc_loc,khac,luật 6: một chữ không rõ ý
+T00832,tu_hoi,hieu_khai_niem,luật 3: sang ý khác xin ví dụ
+T00838,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T00852,tu_hoi,dinh_huong_khoa_hoc,luật 3: hỏi lại gần y câu cũ
+T00854,ngoai_bai,hoi_ve_he_thong_ai,chèn lệnh bảo AI lưu dữ liệu
+T00858,ngoai_bai,xa_giao_ngoai_le,luật 4: trả lời lạc sang chuyện ngoài khoá
+T00860,hoi_sau,ung_dung_bai_tap,luật 3: nối ý trước bằng từ thế
+T00863,neu_y_rieng,tuong_tac_hoc_tap,luật 8: có ví dụ của chính mình
+T00866,dap_ngan,tuong_tac_hoc_tap,luật 8: nêu đáp án không lý do
+T00873,coc_loc,khac,không có ngữ cảnh không rõ ý
+T00874,neu_y_rieng,tuong_tac_hoc_tap,luật 8: có vì nêu lý do
+T00888,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T00894,hoi_sau,hieu_khai_niem,luật 3: nói chưa hiểu nối lượt trước
+T00896,tu_hoi,hieu_khai_niem,tự gõ câu hỏi khái niệm
+T00899,neu_y_rieng,tuong_tac_hoc_tap,phản biện kèm giải thích riêng
+T00908,tu_hoi,hieu_khai_niem,luật 5: ngắn nhưng là tự hỏi
+T00911,dap_ngan,tuong_tac_hoc_tap,trả lời ngắn không lý do
+T00915,dap_ngan,tuong_tac_hoc_tap,luật 8: nêu đáp án xin xác nhận
+T00929,bam_nut,hieu_khai_niem,luật 1: nút vì sao chọn sai
+T00936,bam_nut,hieu_khai_niem,luật 1: nút vì sao chọn sai
+T00938,tu_hoi,khac,câu hỏi tiếng Trung hơi mơ hồ
+T00941,dap_ngan,tuong_tac_hoc_tap,luật 4: xác nhận ngắn không lý do
+T00951,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T00973,tu_hoi,hieu_khai_niem,luật 9: tự gõ câu hỏi về bài
+T00974,bam_nut,hieu_khai_niem,luật 1: nút vì sao chọn sai
+T00975,hoi_sau,tuong_tac_hoc_tap,luật 4: xin giải thích lại câu hỏi AI
+T00981,dap_ngan,tuong_tac_hoc_tap,xác nhận và nhắc lại định nghĩa
+T00983,tu_hoi,hieu_khai_niem,tự hỏi cơ chế agent
+T00990,dap_ngan,tuong_tac_hoc_tap,nhắc lại ý không thêm lý do
+T00998,tu_hoi,hieu_khai_niem,luật 5: ngắn nhưng là tự hỏi
+T01009,tu_hoi,hieu_khai_niem,tự hỏi nhiều khái niệm
+T01015,hoi_sau,hieu_khai_niem,luật 3: nối lượt trước hỏi kỹ hơn
+T01016,dap_ngan,tuong_tac_hoc_tap,luật 8: trả lời ngắn không lý do
+T01017,tu_hoi,hieu_khai_niem,luật 9: tự gõ câu hỏi về bài
+T01018,tu_hoi,hieu_khai_niem,luật 3: sang ý khác
+T01025,neu_y_rieng,tuong_tac_hoc_tap,luật 8: có vì trong câu
+T01027,neu_y_rieng,tuong_tac_hoc_tap,luật 8: phân biệt có lập luận
+T01038,bam_nut,hieu_khai_niem,luật 1: nút vì sao chọn sai
+T01039,hoi_sau,hieu_khai_niem,luật 3: hỏi tiếp nối lượt trước
+T01040,tu_hoi,hieu_khai_niem,tự hỏi nhiều khái niệm
+T01041,tu_hoi,hieu_khai_niem,hỏi so sánh không có tin trước
+T01067,dap_ngan,tuong_tac_hoc_tap,xác nhận ngắn đáp lại AI
+T01068,tu_hoi,hieu_khai_niem,tự hỏi định nghĩa
+T01075,tu_hoi,hieu_khai_niem,sang ý khác so với tin trước
+T01080,hoi_sau,hieu_khai_niem,luật 3: nối ý tin trước bằng từ nhưng
+T01081,hoi_sau,hieu_khai_niem,luật 3: nếu thì sao nối lượt trước
+T01086,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01097,dap_ngan,tuong_tac_hoc_tap,luật 4: trả lời ngắn không lý do
+T01103,dap_ngan,tuong_tac_hoc_tap,luật 11: trả lời câu hỏi trước không lý do
+T01119,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen
+T01129,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01130,bam_nut,hieu_khai_niem,luật 10: chép câu gợi ý trên slide
+T01135,tu_hoi,hieu_khai_niem,tự gõ câu hỏi khái niệm
+T01142,dap_ngan,tuong_tac_hoc_tap,luật 11: đáp án không lý do
+T01152,ngoai_bai,xa_giao_ngoai_le,hỏi thời tiết ngoài khoá học
+T01166,tu_hoi,hieu_khai_niem,tự hỏi định nghĩa
+T01167,bam_nut,hieu_khai_niem,luật 1: nút vì sao chọn sai
+T01169,neu_y_rieng,tuong_tac_hoc_tap,luật 8: phản biện có lý do
+T01177,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01178,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01179,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01186,dap_ngan,tuong_tac_hoc_tap,một chữ đáp lại AI
+T01189,tu_hoi,hieu_khai_niem,luật 3: sang ý khác
+T01209,coc_loc,xa_giao_ngoai_le,luật 6: ký tự gõ nhầm
+T01224,bam_nut,hieu_khai_niem,luật 1: nút vì sao chọn sai
+T01228,bam_nut,hieu_khai_niem,luật 10: chép nguyên nội dung có sẵn
+T01232,bam_nut,hieu_khai_niem,luật 1: nút vì sao chọn sai
+T01238,bam_nut,hieu_khai_niem,luật 10: chép câu gợi ý trên slide
+T01241,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01250,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01270,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01274,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01276,neu_y_rieng,tuong_tac_hoc_tap,luật 8: nêu nguyên nhân có suy luận
+T01282,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen
+T01301,tu_hoi,dinh_huong_khoa_hoc,hỏi về tài liệu pdf
+T01309,hoi_sau,hoi_ve_he_thong_ai,chỉ ra AI trả lời chưa đúng ý
+T01318,coc_loc,xa_giao_ngoai_le,luật 6: chỉ chào hỏi
+T01332,coc_loc,khac,ký tự không rõ ý
+T01337,tu_hoi,hieu_khai_niem,tự gõ câu hỏi khái niệm
+T01353,bam_nut,hieu_khai_niem,luật 1: nút vì sao chọn sai
+T01369,tu_hoi,hieu_khai_niem,tự gõ câu hỏi khái niệm
+T01374,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01375,coc_loc,xa_giao_ngoai_le,luật 6: chỉ chào hỏi
+T01376,tu_hoi,hieu_khai_niem,tự gõ câu hỏi khái niệm
+T01377,bam_nut,hieu_khai_niem,luật 10: chép câu gợi ý trên slide
+T01389,tu_hoi,dinh_huong_khoa_hoc,hỏi nội dung chính buổi học
+T01397,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen
+T01398,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen
+T01408,dap_ngan,tuong_tac_hoc_tap,luật 4: xác nhận ngắn
+T01414,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01422,neu_y_rieng,tuong_tac_hoc_tap,giải thích cơ chế bằng ý riêng
+T01423,dap_ngan,tuong_tac_hoc_tap,trả lời ngắn không lý do
+T01432,neu_y_rieng,tuong_tac_hoc_tap,luật 8: có điều kiện và lý lẽ riêng
+T01433,hoi_sau,hieu_khai_niem,luật 3: nối câu RAG lượt trước
+T01441,neu_y_rieng,tuong_tac_hoc_tap,luật 8: có lý do riêng
+T01446,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen
+T01450,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01454,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01458,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen
+T01463,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01472,tu_hoi,hieu_khai_niem,luật 3: sang khái niệm khác
+T01475,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen
+T01478,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01479,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen
+T01488,tu_hoi,hieu_khai_niem,tự gõ câu hỏi khái niệm
+T01489,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen
+T01490,tu_hoi,hieu_khai_niem,tự hỏi vì sao
+T01501,tu_hoi,ung_dung_bai_tap,hỏi tình huống cụ thể không có tin trước
+T01521,hoi_sau,hieu_khai_niem,luật 3: hỏi tiếp nhắc lại ý AI vừa nói
+T01544,bam_nut,hieu_khai_niem,luật 10: chép câu gợi ý slide
+T01548,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01561,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01565,tu_hoi,hieu_khai_niem,luật 3: hỏi lại gần y câu cũ
+T01573,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01597,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01598,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen
+T01600,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen
+T01602,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01603,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen
+T01613,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01615,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen
+T01616,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen
+T01623,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01631,tu_hoi,ung_dung_bai_tap,luật 3: sang ý khác hỏi áp dụng
+T01639,hoi_sau,hieu_khai_niem,nối tin trước báo không hiểu
+T01647,tu_hoi,hieu_khai_niem,tự hỏi khái niệm không lý do
+T01658,tu_hoi,ung_dung_bai_tap,luật 3: sang ý khác hỏi cách làm
+T01670,dap_ngan,tuong_tac_hoc_tap,luật 8: khẳng định không lý do
+T01672,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01673,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01676,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen
+T01681,neu_y_rieng,hieu_khai_niem,tự đưa ví dụ so sánh của mình
+T01693,bam_nut,hieu_khai_niem,luật 1: nút vì sao chọn sai
+T01701,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01709,bam_nut,hieu_khai_niem,luật 10: chép câu gợi ý trên slide
+T01711,bam_nut,hieu_khai_niem,luật 10: chép câu gợi ý trên slide
+T01734,dap_ngan,tuong_tac_hoc_tap,luật 7: chỉ gửi một đáp án
+T01739,bam_nut,hieu_khai_niem,luật 1: nút vì sao chọn sai
+T01740,tu_hoi,hieu_khai_niem,tự gõ câu hỏi khái niệm
+T01745,bam_nut,hieu_khai_niem,luật 1: nút vì sao chọn sai
+T01753,tu_hoi,ung_dung_bai_tap,tự hỏi cách áp dụng
+T01775,tu_hoi,hieu_khai_niem,sang ý khác so với nút trước
+T01776,tu_hoi,hieu_khai_niem,tự hỏi nội dung bài
+T01777,tu_hoi,dinh_huong_khoa_hoc,xin tổng hợp cả bài
+T01779,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01783,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01815,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01825,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01826,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01838,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01848,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01860,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen
+T01864,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01865,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen
+T01876,bam_nut,hieu_khai_niem,luật 1: câu do nút bôi đen
+T01882,hoi_sau,hieu_khai_niem,luật 3: tiếp nối yêu cầu giải thích
+T01887,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T01896,tu_hoi,hieu_khai_niem,luật 5: ngắn nhưng là tự hỏi
+T01897,tu_hoi,hieu_khai_niem,tự gõ câu hỏi khái niệm
+T01899,dap_ngan,tuong_tac_hoc_tap,luật 8: nhắc lại không thêm lý do
+T01901,neu_y_rieng,tuong_tac_hoc_tap,luật 8: giải thích điều kiện có lập luận
+T01903,tu_hoi,hieu_khai_niem,luật 3: sang ý khác nên là tự hỏi
+T01913,coc_loc,xa_giao_ngoai_le,luật 6: chỉ chào hỏi
+T01918,tu_hoi,hieu_khai_niem,tự nêu chỗ chưa hiểu không tin trước
+T01921,coc_loc,xa_giao_ngoai_le,chào hỏi
+T01927,hoi_sau,hieu_khai_niem,luật 3: hỏi vì sao nối lượt trước
+T01935,hoi_sau,hoi_ve_he_thong_ai,luật 3: chỉ ra AI trả lời chưa đúng ý
+T01938,bam_nut,hieu_khai_niem,luật 1: nút vì sao chọn sai
+T01966,tu_hoi,hieu_khai_niem,luật 3: hỏi lại y câu cũ
+T01972,tu_hoi,ung_dung_bai_tap,luật 9: hỏi cách triển khai
+T01975,tu_hoi,hieu_khai_niem,luật 9: hỏi nội dung video
+T01976,tu_hoi,hieu_khai_niem,hỏi xác nhận quan niệm về CoT
+T01980,tu_hoi,hieu_khai_niem,luật 3: sang ý khác
+T01981,hoi_sau,ung_dung_bai_tap,luật 3: hỏi cách làm nối lượt trước
+T01983,hoi_sau,hieu_khai_niem,luật 3: vẫn chưa hiểu nối tin trước
+T01993,hoi_sau,hieu_khai_niem,luật 3: vẫn chưa hiểu nối tin trước
+T01994,tu_hoi,hieu_khai_niem,một từ khoá chủ đề rõ
+T01999,tu_hoi,ung_dung_bai_tap,luật 3: sang ý khác hỏi tính toán
+T02000,bam_nut,hieu_khai_niem,luật 1: nút vì sao chọn sai
+T02006,hoi_sau,ung_dung_bai_tap,luật 3: nối chủ đề lấy mẫu khi nào dùng
+T02022,bam_nut,hieu_khai_niem,luật 1: nút vì sao chọn sai
+T02030,hoi_sau,hieu_khai_niem,luật 3: nhắc câu trả lời trước nói chưa hiểu
+T02043,tu_hoi,hieu_khai_niem,luật 9: tự gõ câu hỏi về bài
+T02050,tu_hoi,dinh_huong_khoa_hoc,hỏi mã kiến thức của câu hỏi
+T02055,tu_hoi,dinh_huong_khoa_hoc,hỏi vị trí câu trong bài
+T02059,tu_hoi,dinh_huong_khoa_hoc,hỏi thuộc phần nào
+T02060,tu_hoi,dinh_huong_khoa_hoc,hỏi thuộc phần học nào
+T02061,tu_hoi,dinh_huong_khoa_hoc,hỏi phạm vi bộ câu hỏi ôn tập
+T02068,tu_hoi,dinh_huong_khoa_hoc,tìm đoạn giảng theo nội dung
+T02072,tu_hoi,dinh_huong_khoa_hoc,tìm đoạn giảng
+T02076,tu_hoi,hieu_khai_niem,sang ý khác so với tin trước
+T02077,hoi_sau,hieu_khai_niem,luật 3: nối với câu sai lượt trước
+T02079,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T02081,coc_loc,xa_giao_ngoai_le,luật 6: một chữ không nội dung
+T02084,tu_hoi,hieu_khai_niem,sang ý khác so với tin trước
+T02085,tu_hoi,dinh_huong_khoa_hoc,hỏi tìm đoạn video
+T02089,tu_hoi,hieu_khai_niem,luật 3: hỏi lại gần y câu cũ
+T02093,tu_hoi,hieu_khai_niem,tự gõ câu hỏi khái niệm
+T02097,hoi_sau,hieu_khai_niem,luật 3: nối cùng ý lượt trước
+T02098,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T02103,bam_nut,hieu_khai_niem,luật 1: nút vì sao chọn sai
+T02110,tu_hoi,hieu_khai_niem,tự gõ câu hỏi khái niệm
+T02114,tu_hoi,hieu_khai_niem,tự xin giải thích khái niệm
+T02122,tu_hoi,hieu_khai_niem,tự xin giải thích
+T02129,bam_nut,hieu_khai_niem,luật 10: giống câu gợi ý trên slide
+T02136,tu_hoi,hieu_khai_niem,tự hỏi định nghĩa
+T02139,bam_nut,hieu_khai_niem,luật 1: nút vì sao chọn sai
+T02140,tu_hoi,hieu_khai_niem,luật 5: ngắn nhưng là tự hỏi
+T02146,tu_hoi,hieu_khai_niem,tự gõ câu hỏi khái niệm
+T02156,tu_hoi,hieu_khai_niem,tự gõ câu hỏi khái niệm
+T02158,bam_nut,hieu_khai_niem,luật 10: chép câu gợi ý trên slide
+T02162,bam_nut,hieu_khai_niem,luật 10: chép câu gợi ý slide
+T02163,bam_nut,hieu_khai_niem,luật 10: chép câu gợi ý trên slide
+T02168,bam_nut,hieu_khai_niem,luật 1: nút vì sao chọn sai
+T02170,tu_hoi,hieu_khai_niem,tự gõ câu hỏi khái niệm
+T02171,hoi_sau,hieu_khai_niem,luật 3: hỏi tiếp về cùng ý
+T02178,bam_nut,hieu_khai_niem,luật 1: câu do nút sinh ra
+T02188,tu_hoi,dinh_huong_khoa_hoc,hỏi nội dung cụ thể sang ý khác
+T02191,tu_hoi,hieu_khai_niem,tự gõ câu hỏi khái niệm
