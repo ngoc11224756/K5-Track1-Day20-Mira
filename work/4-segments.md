@@ -140,3 +140,49 @@ Ghi chú khi đọc cả 4 người:
 
 **Một điều tracking còn thiếu:**
 **Không có dữ liệu kết quả đúng/sai của câu hỏi giữa video (`quiz_answered`) và trạng thái nhìn thấy lời bạn học AI (`ai_classmate_message_viewed`)** (cũng không lưu bản nháp trước–sau trong Sổ hiểu bài) — nên hiện chỉ đo được *hành vi tham gia* (xem phủ, nhắn tin, sửa bài) chứ chưa chứng minh trực tiếp được người học có hiểu đúng hơn trước khi lên lớp hay không, và chưa biết 99% lời bạn học AI bị bỏ qua là do giao diện khuất tầm nhìn hay do người học không muốn trả lời.
+
+### Soát con số, mẫu số, mã tin dẫn chứng (Diệp)
+
+Diệp đã tính lại từ data gốc bằng `chang2_nga_re.py`, `chang4_phan_nhom.py` và `4-pro-user-labels.csv`.
+
+**Các số khớp:**
+
+| Số | Tính lại |
+|---|---|
+| Activation 7 ngày | 30,9% (167/540) |
+| Hoàn thành video | 42,3% (2.096/4.951) |
+| W1 | 20,9% (112/536) |
+| Tài khoản đã bỏ | 26 (5 `dev` + 21 `labcoach-k3`) |
+| Người hoạt động có ≥ 1 tin tự viết | 29,9% (178/596) |
+| Tổng tin tự viết | 1.130 |
+| Mức 3–4 trên mẫu 300 | 13,7% |
+| Nhóm Học chủ động | 52 người, chiếm 61,2% tin tự viết và 92,3% lượt trả lời bạn học AI |
+| Tỷ lệ trả lời lời bạn học AI | 1,0% (168/16.376) |
+| Người viết Sổ có ý nhờ nhận xét ≥ 2 lần | 63% (17/27, đếm theo `so_lan_nho_nhan_xet` ở file 07) |
+| Độ trễ AI p95 | 5,6 giây |
+| Điểm chấm câu trả lời AI | 12/20 |
+
+**4 pro user:**
+- File nhãn có đủ 162 tin, mã người học của từng tin khớp với file 05.
+- Phân bố nhãn khớp với bảng chân dung.
+- Tin `neu_y_rieng` nằm ở tin trả lời: 33/35, cụ thể A 16/18, B 3/3, C 2/2, D 12/12.
+- Mức 3–4 chiếm 44/162 tin.
+- Người C: 15 ngày, mở 17 video, xem hết 4, 48/49 tin tự viết, mở Sổ 2 lần, 32/49 tin gửi khi video ở mốc 0.
+- Người D: 9 ngày, xem hết 9/19 video, 20/24 tin là trả lời (Ducky 14, Naveen 6), trả lời 20/84 lời nhận được. Giờ học nhiều nhất là 21–23h.
+
+**Mã tin dẫn chứng:**
+- Mọi mã tin dẫn trong phần chân dung C, D và trong 2 insight đều đúng người, đúng kênh và đúng trạng thái:
+  - T00918 có `dang_lam_bai = chua_lam`.
+  - T00991 có `dang_lam_bai = da_lam`.
+  - T00789 có độ trễ 7.371 ms.
+  - Chuỗi T00782 → T00788 gồm 7 tin trả lời Ducky liên tiếp.
+  - Các tin trùng nhau của người C gồm T01382–T01385, T01389 và T01391.
+- Ở insight 1, ví dụ điện/nước nằm ở T00780, không phải T01328. Chỉ là cách viết, kết luận không đổi.
+
+**Hai lưu ý khi đọc phần trả lời sếp (không làm đổi kết luận):**
+1. **"Gấp đôi số đông" là so hai cách gắn nhãn khác nhau.**
+   - Mẫu 300 tin (13,7%) do model gắn bằng prompt v1. Model này chỉ khớp 80% với nhãn tay.
+   - 162 tin của pro user được gắn bằng prompt v2 (người A, B) và gắn tay (người C, D).
+   - Prompt v2 còn rộng tay với `neu_y_rieng` trên tin trả lời ngắn. Đọc chặt người A chỉ còn khoảng 7 tin thay vì 18.
+   - Tính theo cách chặt, mức 3–4 của pro user là khoảng 33/162 = 20,4%. Vẫn cao hơn 13,7%, nhưng nên viết là "**cao hơn rõ**" thay vì "gấp đôi".
+2. **Con số 94,3% (33/35) chỉ dựa trên 4 người**, nên chỉ là tín hiệu định tính. Nó cũng một phần do cách định nghĩa: luật 8 và 11 vốn xét `neu_y_rieng` chủ yếu ở tin trả lời. Con số chắc hơn để thuyết phục sếp là tỷ lệ trả lời 1,0% (168/16.376), vì con số này tính trên toàn bộ người dùng.
