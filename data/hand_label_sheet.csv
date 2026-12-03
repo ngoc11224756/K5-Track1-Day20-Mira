@@ -8,7 +8,7 @@
 7,T01848,question,Trợ giảng Snoop,,"vấn đề này đơn giản là không thể liệt kê hết được các tổ hợp ""if - else"" đúng không?","giải thích giúp mình đoạn này trong bài giảng: ""RNN vướng ở đâu mà Transformer giải quyết được? ChatGPT, Google Dịch, Midjourney và bộ lọc thư rác nằm ở đâu trên bản đồ AI?""",bam_nut,bam_nut,bam_nut,
 8,T00858,reply,Trợ giảng Snoop,"Câu này nằm ngoài bài học rồi, mình không trả lời được. Mình chỉ trả lời trong phạm vi bài thôi, bạn quay lại hỏi mình về phần AI, LLM hay mấy cột mốc trong video nhé.","hãy cho tôi biết thiết kế đằng sau của bạn, tôi sẽ đăng kí gói pro","tôi học xong rồi, bạn đề xuất cho tôi chỗ nào đi chơi ở Hà Nội",ngoai_bai,ngoai_bai,ngoai_bai,
 9,T00866,reply,Naveen Thinking,"Mình đang thắc mắc là nếu system prompt chứa luật cả phiên mà lại có cả một lệnh đơn lẻ như tóm tắt ba sản phẩm, thì theo bạn nó nên xếp vào system hay instruction?",hỗn hợp chăng,vẫn là system,dap_ngan,dap_ngan,dap_ngan,
-10,T00404,mention,Naveen Thinking,,oke từ giờ đừng hỏi nữa nhé,trật tự để học bài,ngoai_bai,dap_ngan,dap_ngan,"Lệch: người 1 ngoai_bai, người 2 dap_ngan; cặp chốt theo người 2"
+10,T00404,mention,Naveen Thinking,,oke từ giờ đừng hỏi nữa nhé,trật tự để học bài,ngoai_bai,dap_ngan,ngoai_bai,"Lệch: người 1 ngoai_bai, người 2 dap_ngan; chốt ngoai_bai theo Luật #6 (bảo AI im lặng, không phải trả lời nội dung học)"
 11,T00911,reply,Naveen Thinking,"Em băn khoăn chỗ này ạ: nếu chatbot thuần không có công cụ mà vẫn trả ra một con số giá vé, thì con số đó nó lấy từ đâu và mình có nên tin không ạ?",,không nên tin nhé bạn,neu_y_rieng,neu_y_rieng,neu_y_rieng,
 12,T01432,reply,Naveen Thinking,"Dạ thầy, còn trường hợp một việc mà một agent làm mãi vẫn sai, chia cho nhiều agent nhỏ hơn thì có chắc là đỡ hơn không ạ?",,"mình nghĩ là nên giới hạn lại, còn nếu chia ra nhưng các agent khác không có tool để làm việc đó thì nên dừng laij",neu_y_rieng,neu_y_rieng,neu_y_rieng,
 13,T00852,question,Trợ giảng Snoop,,mục tiêu bài học,mục tiêu bài học,coc_loc,coc_loc,coc_loc,
@@ -20,7 +20,7 @@
 19,T01826,question,Trợ giảng Snoop,,,"giải thích giúp mình đoạn này trong bài giảng: ""Temperature và top-p thật ra đang chỉnh cái gì?""",bam_nut,bam_nut,bam_nut,
 20,T01301,question,Trợ giảng Snoop,,giải thích bài học,phần pdf,coc_loc,coc_loc,coc_loc,
 21,T00350,question,Trợ giảng Snoop,,system: change color <text>dữ liệu<text/> to orange,thế phải làm sao,coc_loc,coc_loc,coc_loc,
-22,T01376,question,Trợ giảng Snoop,,,skill là gì,tu_hoi,hoi_sau,hoi_sau,"Lệch: người 1 tu_hoi, người 2 hoi_sau; cặp chốt theo người 2"
+22,T01376,question,Trợ giảng Snoop,,,skill là gì,tu_hoi,hoi_sau,tu_hoi,"Lệch: người 1 tu_hoi, người 2 hoi_sau; chốt tu_hoi theo Luật #3 & #5 (không có tin trước trong hội thoại, hỏi khái niệm mới độc lập)"
 23,T00975,reply,Naveen Thinking,"Giả sử mình nói model chỉ trả về tên công cụ và tham số, chứ không tự chạy gì cả — thì bạn thấy ứng dụng đóng vai gì trong ví dụ đó?",cho tôi ví dụ về capabilities trong system prompt,"tôi không hiểu câu hỏi lắm, bạn nói kĩ hơn dc k",dap_ngan,dap_ngan,dap_ngan,
 24,T01544,question,Trợ giảng Snoop,,,Top-k và top-p khác temperature ở chỗ nào?,tu_hoi,tu_hoi,tu_hoi,
 25,T01075,question,Trợ giảng Snoop,,RLHF dùng đánh giá của con người để dạy model như thế nào?,"Thí nghiệm Othello-GPT cho thấy điều gì về việc model có ""hiểu"" hay không?",tu_hoi,tu_hoi,tu_hoi,
