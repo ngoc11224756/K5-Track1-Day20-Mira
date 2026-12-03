@@ -189,7 +189,7 @@ Lọc làm các tỷ lệ đổi rất ít, vì `dev` chỉ có 3 người. Như
 | 3. Hoàn thành video thực chất | **42,3%** (2.096/4.951) | % cặp người × video đã mở đạt độ phủ thực tế ≥ 80% `do_dai_giay` | 4.951 cặp người × video có `do_dai_giay` (06/10–30/11) | Outcome |
 | 4. Quay lại theo tuần học (Retention) | **W1: 20,9%** (112/536) · **W2: 11,9%** (61/511) | % người quay lại có ≥ 1 hành vi học thực chất (xem hết video / tự viết AI / viết Sổ) ở tuần kế tiếp | Cohort đủ kỳ quan sát trước 30/11 (536 người ở W1; 511 ở W2) | Outcome |
 | 5. Chủ động dùng Trợ giảng AI | **29,9%** (178/596) *(cả bấm nút: 34,9%)* | % người hoạt động gửi ≥ 1 tin **tự viết** cho Snoop hoặc bạn học AI (tách 526 tin tự điền) | 596 người hoạt động trong khoảng 06/10–30/11 | Output có lọc |
-| 6. Dùng sâu Sổ hiểu bài | **8,5%** (27/317) *(nhận xét ở 08: 7,9%)* | % người hoạt động từ ngày ra mắt 17/11 có viết ≥ 1 ý chính trong Sổ hiểu bài | 317 người hoạt động từ 17/11–30/11 | Outcome |
+| 6. Dùng sâu Sổ hiểu bài | **7,9%** (25/317) *(viết ở file 07: 8,5% = 27/317)* | % người hoạt động từ ngày ra mắt 17/11 hoàn tất ≥ 1 vòng nhận xét của Snoop (`so_hieu_bai_reviewed`, file 08 — khớp Metric #4) | 317 người hoạt động từ 17/11–30/11 | Outcome |
 
 ### B. Theo tính năng
 - **Video (biểu đồ đường bỏ dở theo % độ dài):** Cú rơi lớn nhất xảy ra ngay đoạn **0–10%** (từ 100% xuống **53,1%**, tức 46,9% cặp mở nhưng không xem tới 10%). Sau mốc 10%, đường giữ rất phẳng: 50,3% ở mốc 20% → 45,6% ở mốc 50% → **42,3%** ở mốc 80% → 37,4% ở mốc 100%.

@@ -1,8 +1,8 @@
 # Bộ nhãn B · Người học cần gì khi nhắn AI
 
 **Cách lấy 50 tin (đã lọc gì, chọn ngẫu nhiên thế nào):**
-- Từ `05_tutor_chat.csv` (2.213 tin), nối với `01_learners.csv` theo `ma_hv` và loại bỏ các nhóm không phải lớp học chính thức: `dev` (134 tin), `labcoach-k3` (0 tin chat), và `(không ghi)` (30 tin) → còn **2.049 tin** của người học thật.
-- Lấy mẫu ngẫu nhiên không hoàn lại **50 tin** bằng Python (`random.seed(42)`), đọc toàn bộ 50 tin và gom nhóm theo nhu cầu thực tế của người học.
+- Ban đầu Ngọc lọc thử trên `05_tutor_chat.csv` (2.213 tin) bằng cách bỏ `dev` (134 tin), `labcoach-k3` (0 tin chat) và `(không ghi)` (30 tin) → 2.049 tin, rồi rút ngẫu nhiên không hoàn lại **50 tin** (`random.seed(42)`) để đọc và xây dựng 7 nhãn bên dưới.
+- **Đồng bộ theo luật N1 đã chốt của nhóm** (chỉ bỏ `dev` + `labcoach-k3`, **giữ lại `(không ghi)`** → tổng 2.079 tin hợp lệ): đã kiểm tra bổ sung các tin thuộc nhóm `(không ghi)` và đối chiếu trên mẫu 300 tin chạy model ở `prompt.md` (gồm 7 tin `(không ghi)`). Toàn bộ các tin `(không ghi)` đều rơi gọn vào các nhãn hiện có (chủ yếu `hieu_khai_niem` và `xa_giao_ngoai_le`), không phát sinh nhóm nhu cầu mới, và tỷ lệ nhãn `khac` trên mẫu 300 tin là **5,0%** (đạt chuẩn < 10%).
 
 | Nhãn | Định nghĩa (1 câu) | Ví dụ 1 (mã tin) | Ví dụ 2 (mã tin) | Dễ nhầm với nhãn nào, phân biệt thế nào |
 |---|---|---|---|---|
