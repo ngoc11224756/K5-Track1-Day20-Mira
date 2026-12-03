@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Preclass Product Metrics Dashboard · Nhóm Mira</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --primary: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --teal: #0f766e;
+    --teal-soft: #f0fdfa;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --rose: #be123c;
+    --rose-soft: #fff1f2;
+    --purple: #6d28d9;
+    --purple-soft: #f5f3ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    padding: 28px 32px;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--line);
+  }
+  header h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  header .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .meta-pill {
+    font-size: 12px;
+    background: #e2e8f0;
+    color: #334155;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .section-title {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 22px 0 12px;
+  }
+  .section-title h2 { font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #1e293b; }
+  .section-title span { font-size: 12.5px; color: var(--muted); }
+
+  /* Part A: 6 KPI Cards */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .kpi.ns { border-top: 4px solid var(--primary); }
+  .kpi.out { border-top: 4px solid var(--teal); }
+  .kpi.flt { border-top: 4px solid var(--amber); }
+  .kpi-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .kpi-label { font-size: 12.5px; font-weight: 700; color: #334155; text-transform: uppercase; letter-spacing: 0.03em; }
+  .badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge.outcome { background: var(--teal-soft); color: var(--teal); }
+  .badge.ns { background: var(--primary-soft); color: var(--primary); }
+  .badge.output { background: var(--amber-soft); color: var(--amber); }
+  .kpi-val { font-size: 30px; font-weight: 800; margin: 8px 0 4px; letter-spacing: -0.02em; color: var(--ink); }
+  .kpi-val small { font-size: 14px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+  .kpi-def { font-size: 12.5px; color: #334155; margin-bottom: 8px; }
+  .kpi-foot {
+    font-size: 11.5px;
+    color: var(--muted);
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+  }
+  .kpi-foot strong { color: #334155; }
+
+  /* Part B: 3 Feature Charts */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .chart-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    display: flex;
+    flex-direction: column;
+  }
+  .chart-card h3 { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+  .chart-q { font-size: 12px; color: var(--muted); margin: 3px 0 12px; }
+  .chart-note {
+    font-size: 11.5px;
+    color: #334155;
+    background: #f8fafc;
+    border-left: 3px solid var(--primary);
+    padding: 8px 10px;
+    border-radius: 0 6px 6px 0;
+    margin-top: auto;
+  }
+  .legend { display: flex; gap: 12px; font-size: 11px; color: #475569; margin-bottom: 6px; flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+
+  /* Part C: Placeholder for Stage 4 */
+  .part-c {
+    background: var(--card);
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .part-c strong { color: #334155; }
+
+  footer {
+    margin-top: 16px;
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Preclass · Product Metrics Dashboard</h1>
+      <div class="sub">Trả lời câu hỏi sếp: Sản phẩm có giúp người học hiểu bài trước buổi lớp không, và tính năng AI có đáng đầu tư tiếp không?</div>
+    </div>
+    <div class="meta-pill">Nhóm Mira · 06/10–30/11/2026 · Đã lọc dev &amp; labcoach-k3 (n = 596 hoạt động)</div>
+  </header>
+
+  <!-- PART A -->
+  <div class="section-title">
+    <h2>A. Tổng quan (6 thẻ KPI)</h2>
+    <span>Đọc nhanh trong 30 giây · Mọi tỷ lệ đều ghi rõ mẫu số và loại chỉ số</span>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi ns">
+      <div>
+        <div class="kpi-top">
+          <div class="kpi-label">1. North Star · Học thực chất / tuần</div>
+          <span class="badge ns">North Star · Outcome</span>
+        </div>
+        <div class="kpi-val">48 <small>tuần 16/11 (23,5%)</small></div>
+        <div class="kpi-def">Số người học xem phủ ≥ 80% ít nhất 1 video <strong>và</strong> có ≥ 1 tương tác chủ động (tự viết AI hoặc viết Sổ) trong tuần.</div>
+      </div>
+      <div class="kpi-foot"><strong>So sánh:</strong> Tuần 23/11 giảm còn <strong>27 người (10,9%)</strong> · Mẫu số: người hoạt động trong từng tuần.</div>
+    </div>
+
+    <div class="kpi out">
+      <div>
+        <div class="kpi-top">
+          <div class="kpi-label">2. Activation (7 ngày đầu)</div>
+          <span class="badge outcome">Outcome · Chỉ báo sớm</span>
+        </div>
+        <div class="kpi-val">30,9% <small>(167 / 540)</small></div>
+        <div class="kpi-def">% người học hoàn thành thực chất ≥ 1 video (phủ ≥ 80% sau gộp đoạn trùng) trong 7 ngày từ lần đầu hoạt động.</div>
+      </div>
+      <div class="kpi-foot"><strong>Mẫu số:</strong> 540 người hoạt động có ngày bắt đầu ≤ 24/11 (đủ 7 ngày quan sát trước 30/11).</div>
+    </div>
+
+    <div class="kpi out">
+      <div>
+        <div class="kpi-top">
+          <div class="kpi-label">3. Hoàn thành video thực chất</div>
+          <span class="badge outcome">Outcome · Video</span>
+        </div>
+        <div class="kpi-val">42,3% <small>(2.096 / 4.951)</small></div>
+        <div class="kpi-def">% cặp người × video đã mở đạt độ phủ thực tế ≥ 80% thời lượng (không tính trùng đoạn xem lại).</div>
+      </div>
+      <div class="kpi-foot"><strong>Mẫu số:</strong> 4.951 cặp người × video có độ dài hợp lệ · Tính theo người: <strong>35,4%</strong> (209/591) xem hết ≥ 1 video.</div>
+    </div>
+
+    <div class="kpi out">
+      <div>
+        <div class="kpi-top">
+          <div class="kpi-label">4. Quay lại theo tuần học (Retention)</div>
+          <span class="badge outcome">Outcome · Nhịp tuần</span>
+        </div>
+        <div class="kpi-val">20,9% <small>W1 · W2: 11,9%</small></div>
+        <div class="kpi-def">% người quay lại thực hiện ≥ 1 hành vi học thực chất (xem hết video / tự viết AI / viết Sổ) ở tuần kế tiếp.</div>
+      </div>
+      <div class="kpi-foot"><strong>Mẫu số:</strong> W1 = 112/536 · W2 = 61/511 (cohort đủ tuần quan sát) · Nhóm tự viết AI có W1 = <strong>47,8%</strong> (75/157) vs không tự viết <strong>9,8%</strong> (37/379).</div>
+    </div>
+
+    <div class="kpi flt">
+      <div>
+        <div class="kpi-top">
+          <div class="kpi-label">5. Chủ động dùng Trợ giảng AI</div>
+          <span class="badge output">Output có lọc · AI</span>
+        </div>
+        <div class="kpi-val">29,9% <small>(178 / 596)</small></div>
+        <div class="kpi-def">% người hoạt động gửi ≥ 1 tin <strong>tự viết</strong> cho Snoop hoặc bạn học AI (đã tách 526 tin tự điền do bấm nút).</div>
+      </div>
+      <div class="kpi-foot"><strong>Mẫu số:</strong> 596 người hoạt động 06/10–30/11 · Nếu tính cả tin bấm nút: <strong>34,9%</strong> (208/596) · Độ trễ AI p95: <strong>5,6s</strong>.</div>
+    </div>
+
+    <div class="kpi out">
+      <div>
+        <div class="kpi-top">
+          <div class="kpi-label">6. Dùng sâu Sổ hiểu bài</div>
+          <span class="badge outcome">Outcome · Sổ (≥17/11)</span>
+        </div>
+        <div class="kpi-val">8,5% <small>(27 / 317)</small></div>
+        <div class="kpi-def">% người hoạt động từ ngày ra mắt 17/11 có viết ≥ 1 ý chính (file 07); 25/317 (7,9%) có sự kiện nhận xét ở file 08.</div>
+      </div>
+      <div class="kpi-foot"><strong>Mẫu số:</strong> 317 người hoạt động từ 17/11 · Mở tab: <strong>36,3%</strong> (115/317) · Trong 27 người viết, <strong>63%</strong> (17/27) viết lại sau nhận xét.</div>
+    </div>
+  </div>
+
+  <!-- PART B -->
+  <div class="section-title">
+    <h2>B. Theo từng tính năng</h2>
+    <span>Mỗi biểu đồ trả lời đúng một câu hỏi sản phẩm</span>
+  </div>
+  <div class="charts-grid">
+
+    <!-- Chart 1: Video Drop-off -->
+    <div class="chart-card">
+      <h3>1. Video · Người học bỏ dở ở đâu?</h3>
+      <div class="chart-q">% cặp người × video (n = 4.951) đã xem phủ ít nhất từng mốc % độ dài video (gộp đoạn trùng)</div>
+      <svg viewBox="0 0 360 195" width="100%" height="195" style="margin-bottom:8px;">
+        <!-- Grid lines -->
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="42" y1="20" x2="345" y2="20" />
+          <line x1="42" y1="55" x2="345" y2="55" />
+          <line x1="42" y1="90" x2="345" y2="90" />
+          <line x1="42" y1="125" x2="345" y2="125" />
+          <line x1="42" y1="160" x2="345" y2="160" />
+        </g>
+        <!-- Y labels -->
+        <g font-size="10" fill="#64748b" text-anchor="end">
+          <text x="36" y="24">100%</text>
+          <text x="36" y="59">75%</text>
+          <text x="36" y="94">50%</text>
+          <text x="36" y="129">25%</text>
+          <text x="36" y="164">0%</text>
+        </g>
+        <!-- 80% threshold line -->
+        <line x1="284.4" y1="20" x2="284.4" y2="160" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="4,3" />
+        <text x="281" y="32" font-size="9.5" fill="#0f766e" text-anchor="end" font-weight="700">Ngưỡng 80% (42,3%)</text>
+        <!-- Area under curve -->
+        <path d="M42,20 L72.3,85.7 L102.6,89.6 L132.9,92.0 L163.2,94.1 L193.5,96.2 L223.8,97.8 L254.1,99.4 L284.4,100.8 L314.7,102.5 L345,107.6 L345,160 L42,160 Z" fill="#dbeafe" opacity="0.55" />
+        <!-- Drop-off line -->
+        <polyline fill="none" stroke="#1d4ed8" stroke-width="2.6" points="42,20 72.3,85.7 102.6,89.6 132.9,92.0 163.2,94.1 193.5,96.2 223.8,97.8 254.1,99.4 284.4,100.8 314.7,102.5 345,107.6" />
+        <!-- Key points -->
+        <circle cx="42" cy="20" r="3.5" fill="#1d4ed8" />
+        <circle cx="72.3" cy="85.7" r="3.5" fill="#be123c" />
+        <circle cx="284.4" cy="100.8" r="4" fill="#0f766e" />
+        <circle cx="345" cy="107.6" r="3.5" fill="#1d4ed8" />
+        <!-- Callout -->
+        <text x="78" y="79" font-size="10" fill="#be123c" font-weight="700">Tụt 46,9 điểm ở 0–10%</text>
+        <!-- X labels -->
+        <g font-size="10" fill="#64748b" text-anchor="middle">
+          <text x="42" y="176">0%</text>
+          <text x="72.3" y="176">10%</text>
+          <text x="132.9" y="176">30%</text>
+          <text x="193.5" y="176">50%</text>
+          <text x="254.1" y="176">70%</text>
+          <text x="284.4" y="176" fill="#0f766e" font-weight="700">80%</text>
+          <text x="345" y="176">100%</text>
+        </g>
+      </svg>
+      <div class="chart-note"><strong>Điểm nghẽn nằm ngay lúc bắt đầu:</strong> 46,9% cặp mở video nhưng chưa xem tới 10%. Một khi đã xem qua mốc 10% (2.627 cặp), gần <strong>80%</strong> trong số đó (2.096 cặp) xem tới ≥ 80%.</div>
+    </div>
+
+    <!-- Chart 2: AI Tutor Usage -->
+    <div class="chart-card">
+      <h3>2. Trợ giảng AI · Hỏi ở bài nào, tự viết hay bấm nút?</h3>
+      <div class="chart-q">Top 8 ngày học nhiều tin nhất (06/10–30/11 · tổng 1.656 tin)</div>
+      <div class="legend">
+        <span><i class="dot" style="background:#1d4ed8"></i>Tự viết (68,2%)</span>
+        <span><i class="dot" style="background:#f59e0b"></i>Bấm nút gợi ý (31,8%)</span>
+      </div>
+      <svg viewBox="0 0 360 175" width="100%" height="175" style="margin-bottom:8px;">
+        <!-- Horizontal stacked bars: max=500 -> width=240px (x=54..294) -->
+        <g font-size="10.5" fill="#334155">
+          <!-- Day 1: 334 + 163 = 497 -->
+          <text x="46" y="18" text-anchor="end" font-weight="700">Ngày 1</text>
+          <rect x="54" y="7" width="160.3" height="14" rx="2" fill="#1d4ed8" />
+          <rect x="214.3" y="7" width="78.2" height="14" rx="2" fill="#f59e0b" />
+          <text x="298" y="18" font-size="10" fill="#475569">497</text>
+          <!-- Day 4: 158 + 55 = 213 -->
+          <text x="46" y="39" text-anchor="end" font-weight="600">Ngày 4</text>
+          <rect x="54" y="28" width="75.8" height="14" rx="2" fill="#1d4ed8" />
+          <rect x="129.8" y="28" width="26.4" height="14" rx="2" fill="#f59e0b" />
+          <text x="162" y="39" font-size="10" fill="#475569">213</text>
+          <!-- Day 3: 110 + 66 = 176 -->
+          <text x="46" y="60" text-anchor="end" font-weight="600">Ngày 3</text>
+          <rect x="54" y="49" width="52.8" height="14" rx="2" fill="#1d4ed8" />
+          <rect x="106.8" y="49" width="31.7" height="14" rx="2" fill="#f59e0b" />
+          <text x="144" y="60" font-size="10" fill="#475569">176</text>
+          <!-- Day 2: 91 + 49 = 140 -->
+          <text x="46" y="81" text-anchor="end" font-weight="600">Ngày 2</text>
+          <rect x="54" y="70" width="43.7" height="14" rx="2" fill="#1d4ed8" />
+          <rect x="97.7" y="70" width="23.5" height="14" rx="2" fill="#f59e0b" />
+          <text x="127" y="81" font-size="10" fill="#475569">140</text>
+          <!-- Day 5: 75 + 49 = 124 -->
+          <text x="46" y="102" text-anchor="end" font-weight="600">Ngày 5</text>
+          <rect x="54" y="91" width="36.0" height="14" rx="2" fill="#1d4ed8" />
+          <rect x="90.0" y="91" width="23.5" height="14" rx="2" fill="#f59e0b" />
+          <text x="119" y="102" font-size="10" fill="#475569">124</text>
+          <!-- Day 8: 57 + 49 = 106 -->
+          <text x="46" y="123" text-anchor="end" font-weight="600">Ngày 8</text>
+          <rect x="54" y="112" width="27.4" height="14" rx="2" fill="#1d4ed8" />
+          <rect x="81.4" y="112" width="23.5" height="14" rx="2" fill="#f59e0b" />
+          <text x="111" y="123" font-size="10" fill="#475569">106</text>
+          <!-- Day 7: 41 + 48 = 89 -->
+          <text x="46" y="144" text-anchor="end" font-weight="600">Ngày 7</text>
+          <rect x="54" y="133" width="19.7" height="14" rx="2" fill="#1d4ed8" />
+          <rect x="73.7" y="133" width="23.0" height="14" rx="2" fill="#f59e0b" />
+          <text x="103" y="144" font-size="10" fill="#475569">89</text>
+          <!-- Day 9: 59 + 12 = 71 -->
+          <text x="46" y="165" text-anchor="end" font-weight="600">Ngày 9</text>
+          <rect x="54" y="154" width="28.3" height="14" rx="2" fill="#1d4ed8" />
+          <rect x="82.3" y="154" width="5.8" height="14" rx="2" fill="#f59e0b" />
+          <text x="94" y="165" font-size="10" fill="#475569">71</text>
+        </g>
+      </svg>
+      <div class="chart-note"><strong>Dồn mạnh ở các bài đầu &amp; phút 2–4:</strong> Ngày 1–4 chiếm 62% tin chat; 1/3 tin là bấm nút gợi ý (riêng Ngày 7 là 54%). Tin hỏi dồn nhiều nhất ở phút 2–4 của video (652 tin).</div>
+    </div>
+
+    <!-- Chart 3: Notebook Daily Funnel -->
+    <div class="chart-card">
+      <h3>3. Sổ hiểu bài · Từ 17/11, ai mở, ai viết?</h3>
+      <div class="chart-q">Số người mở tab vs viết ý theo từng ngày (17/11–30/11 · n = 317 hoạt động)</div>
+      <div class="legend">
+        <span><i class="dot" style="background:#cbd5e1"></i>Mở tab (tổng 115)</span>
+        <span><i class="dot" style="background:#0f766e"></i>Viết ý (tổng 27)</span>
+      </div>
+      <svg viewBox="0 0 360 175" width="100%" height="175" style="margin-bottom:8px;">
+        <!-- Y grid: max=45 -> y=145 down to y=20 (scale = 125/45 = 2.778 px/unit) -->
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="32" y1="20" x2="348" y2="20" />
+          <line x1="32" y1="61.7" x2="348" y2="61.7" />
+          <line x1="32" y1="103.3" x2="348" y2="103.3" />
+          <line x1="32" y1="145" x2="348" y2="145" />
+        </g>
+        <g font-size="9.5" fill="#64748b" text-anchor="end">
+          <text x="28" y="23">45</text>
+          <text x="28" y="65">30</text>
+          <text x="28" y="107">15</text>
+          <text x="28" y="148">0</text>
+        </g>
+        <!-- 14 days (17..30/11): x step = 22px starting at 38 -->
+        <!-- open: 10,11,8,7,4,7,9,5,8,9,45,11,7,7 -->
+        <!-- write: 4,1,1,1,0,2,1,1,2,5,9,0,1,2 -->
+        <g>
+          <!-- 17/11 -->
+          <rect x="38" y="117.2" width="14" height="27.8" fill="#cbd5e1" rx="2" />
+          <rect x="38" y="133.9" width="14" height="11.1" fill="#0f766e" rx="2" />
+          <!-- 18/11 -->
+          <rect x="60" y="114.4" width="14" height="30.6" fill="#cbd5e1" rx="2" />
+          <rect x="60" y="142.2" width="14" height="2.8" fill="#0f766e" rx="2" />
+          <!-- 19/11 -->
+          <rect x="82" y="122.8" width="14" height="22.2" fill="#cbd5e1" rx="2" />
+          <rect x="82" y="142.2" width="14" height="2.8" fill="#0f766e" rx="2" />
+          <!-- 20/11 -->
+          <rect x="104" y="125.6" width="14" height="19.4" fill="#cbd5e1" rx="2" />
+          <rect x="104" y="142.2" width="14" height="2.8" fill="#0f766e" rx="2" />
+          <!-- 21/11 -->
+          <rect x="126" y="133.9" width="14" height="11.1" fill="#cbd5e1" rx="2" />
+          <!-- 22/11 -->
+          <rect x="148" y="125.6" width="14" height="19.4" fill="#cbd5e1" rx="2" />
+          <rect x="148" y="139.4" width="14" height="5.6" fill="#0f766e" rx="2" />
+          <!-- 23/11 -->
+          <rect x="170" y="120.0" width="14" height="25.0" fill="#cbd5e1" rx="2" />
+          <rect x="170" y="142.2" width="14" height="2.8" fill="#0f766e" rx="2" />
+          <!-- 24/11 -->
+          <rect x="192" y="131.1" width="14" height="13.9" fill="#cbd5e1" rx="2" />
+          <rect x="192" y="142.2" width="14" height="2.8" fill="#0f766e" rx="2" />
+          <!-- 25/11 -->
+          <rect x="214" y="122.8" width="14" height="22.2" fill="#cbd5e1" rx="2" />
+          <rect x="214" y="139.4" width="14" height="5.6" fill="#0f766e" rx="2" />
+          <!-- 26/11 -->
+          <rect x="236" y="120.0" width="14" height="25.0" fill="#cbd5e1" rx="2" />
+          <rect x="236" y="131.1" width="14" height="13.9" fill="#0f766e" rx="2" />
+          <!-- 27/11 PEAK -->
+          <rect x="258" y="20.0" width="14" height="125.0" fill="#94a3b8" rx="2" />
+          <rect x="258" y="120.0" width="14" height="25.0" fill="#0f766e" rx="2" />
+          <text x="265" y="15" font-size="9.5" fill="#0f172a" font-weight="700" text-anchor="middle">45 mở / 9 viết</text>
+          <!-- 28/11 -->
+          <rect x="280" y="114.4" width="14" height="30.6" fill="#cbd5e1" rx="2" />
+          <!-- 29/11 -->
+          <rect x="302" y="125.6" width="14" height="19.4" fill="#cbd5e1" rx="2" />
+          <rect x="302" y="142.2" width="14" height="2.8" fill="#0f766e" rx="2" />
+          <!-- 30/11 -->
+          <rect x="324" y="125.6" width="14" height="19.4" fill="#cbd5e1" rx="2" />
+          <rect x="324" y="139.4" width="14" height="5.6" fill="#0f766e" rx="2" />
+        </g>
+        <!-- X labels -->
+        <g font-size="9.5" fill="#64748b" text-anchor="middle">
+          <text x="45" y="162">17/11</text>
+          <text x="111" y="162">20/11</text>
+          <text x="177" y="162">23/11</text>
+          <text x="265" y="162" fill="#0f172a" font-weight="700">27/11</text>
+          <text x="331" y="162">30/11</text>
+        </g>
+      </svg>
+      <div class="chart-note"><strong>Rơi mạnh ở bước bắt đầu viết, nhưng bám rất chặt khi đã viết:</strong> 115 mở → 27 viết (<strong>23,5%</strong>), nhưng <strong>17/27 (63%)</strong> viết lại sau nhận xét của Snoop.</div>
+    </div>
+  </div>
+
+  <!-- PART C -->
+  <div class="section-title">
+    <h2>C. Phân nhóm người dùng</h2>
+    <span>Đội tăng trưởng · Cập nhật sau Chặng 4</span>
+  </div>
+  <div class="part-c">
+    <div><strong>Sẽ bổ sung ở Chặng 4:</strong> So sánh 3 nhóm hành vi (Ghé qua · Học đều · Học chủ động / Pro user) trên cả 3 tính năng (Video, Trợ giảng AI, Sổ hiểu bài) và kết luận độ sâu từ 4 pro user.</div>
+    <span class="meta-pill">Pending · Chặng 4</span>
+  </div>
+
+  <footer>
+    <span>Nguồn: Số liệu tổng hợp từ <code>scripts/chang2_nga_re.py</code> (không chứa data gốc hay chữ của người học).</span>
+    <span>Nhóm Mira · Phạm Thị Hồng Ngọc &amp; Hoàng Minh Diệp · Lab Ngày 20</span>
+  </footer>
+</div>
+</body>
+</html>
